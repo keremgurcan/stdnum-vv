@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stdnum-vv"
+version = "1.0.0"
+description = "Verification and validation toolkit for python-stdnum (TCKN, VKN, IBAN)"
+requires-python = ">=3.11"
+dependencies = ["python-stdnum==2.2"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-cov>=5", "hypothesis>=6", "allpairspy>=2.5"]
+
+[project.scripts]
+stdnum-vv = "stdnum_vv.cli:main"
+
+[tool.setuptools]
+packages = ["stdnum_vv", "stdnum_vv.mutation"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true

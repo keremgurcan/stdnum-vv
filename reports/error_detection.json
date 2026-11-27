@@ -1,0 +1,56 @@
+{
+  "tckimlik": {
+    "sample_size": 1000,
+    "substitution": {
+      "detected": 98000,
+      "total": 98000,
+      "rate_percent": 100.0
+    },
+    "transposition": {
+      "detected": 8029,
+      "total": 8900,
+      "rate_percent": 90.213
+    },
+    "undetected_transposition_examples": [
+      "53915000856 (positions 5/6)",
+      "16360837712 (positions 1/2)",
+      "16360837712 (positions 6/7)",
+      "44497869078 (positions 3/4)",
+      "83662585160 (positions 1/2)"
+    ]
+  },
+  "vkn": {
+    "sample_size": 1000,
+    "substitution": {
+      "detected": 90000,
+      "total": 90000,
+      "rate_percent": 100.0
+    },
+    "transposition": {
+      "detected": 7802,
+      "total": 8094,
+      "rate_percent": 96.392
+    },
+    "undetected_transposition_examples": [
+      "0115244930 (positions 8/9)",
+      "5228858823 (positions 5/6)",
+      "5228858823 (positions 8/9)",
+      "5775987730 (positions 6/7)",
+      "8899643786 (positions 7/8)"
+    ]
+  },
+  "iban_tr": {
+    "sample_size": 250,
+    "substitution": {
+      "detected": 54000,
+      "total": 54000,
+      "rate_percent": 100.0
+    },
+    "transposition": {
+      "detected": 5223,
+      "total": 5223,
+      "rate_percent": 100.0
+    },
+    "undetected_transposition_examples": []
+  }
+}

@@ -1,0 +1,53 @@
+diff --git a/stdnum/iban.py b/stdnum/iban.py
+index 7c54871..3fa98bd 100644
+--- a/stdnum/iban.py
++++ b/stdnum/iban.py
+@@ -51,7 +51,7 @@ import re
+ from stdnum import numdb
+ from stdnum.exceptions import *
+ from stdnum.iso7064 import mod_97_10
+-from stdnum.util import NumberValidationModule, clean, get_cc_module
++from stdnum.util import NumberValidationModule, clean, get_cc_module, isdigits
+ 
+ 
+ # our open copy of the IBAN database
+@@ -108,6 +108,11 @@ def validate(number: str, check_country: bool = True) -> str:
+     info = _ibandb.info(number)
+     if not info[0][1]:
+         raise InvalidComponent()
++    # the check digits must be numeric and in the range 02-98 (ISO 13616)
++    if not isdigits(number[2:4]):
++        raise InvalidFormat()
++    if not 2 <= int(number[2:4]) <= 98:
++        raise InvalidChecksum()
+     # check if the bban part of number has the correct structure
+     bban = number[4:]
+     if not _struct_to_re(info[0][1].get('bban', '')).match(bban):
+diff --git a/tests/test_iban.doctest b/tests/test_iban.doctest
+index 083ce88..0f9f485 100644
+--- a/tests/test_iban.doctest
++++ b/tests/test_iban.doctest
+@@ -301,3 +301,23 @@ to the country-specific validation.
+ []
+ >>> [ x for x in numbers.splitlines() if x and iban.is_valid(x) ]
+ []
++
++
++The check digits must be numeric and in the range 02-98 (ISO 13616). The
++values 00, 01 and 99 are congruent to 97, 98 and 02 modulo 97 and letters
++are converted to numbers, so these pass the ISO 7064 Mod 97, 10 check.
++
++>>> iban.validate('TRLY0006100519786457841326')
++Traceback (most recent call last):
++    ...
++InvalidFormat: ...
++>>> iban.validate('TR002092209500438690125807')
++Traceback (most recent call last):
++    ...
++InvalidChecksum: ...
++>>> iban.validate('TR972092209500438690125807')
++'TR972092209500438690125807'
++>>> iban.validate('TR993891206410450301290596')
++Traceback (most recent call last):
++    ...
++InvalidChecksum: ...

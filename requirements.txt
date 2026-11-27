@@ -1,0 +1,12 @@
+# System under test: python-stdnum pinned to tag 2.2 (installed editable from ./upstream)
+-e ./upstream
+# our own package (stdnum_vv, python -m stdnum_vv)
+-e .
+pytest==9.2.0
+pytest-cov==7.1.0
+coverage==7.17.4
+hypothesis==6.170.17
+allpairspy==2.5.1
+# static analysis
+ruff
+mypy

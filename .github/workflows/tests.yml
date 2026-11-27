@@ -1,0 +1,33 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install python-stdnum 2.2, stdnum_vv and test tools
+        run: python -m pip install -r requirements.txt
+      - name: Static analysis
+        run: |
+          python -m ruff check stdnum_vv tests tools
+          python -m mypy stdnum_vv --strict
+      - name: Test suite (249 cases)
+        run: python -m pytest -p no:cacheprovider --cov=stdnum_vv --cov=stdnum.tr.tckimlik --cov=stdnum.tr.vkn --cov=stdnum.iban --cov=stdnum.iso7064.mod_97_10 --cov-branch --cov-report=term
+      - name: CLI demo
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python -m stdnum_vv check 17291716061 TRLY0006100519786457841326 || true
+          python -m stdnum_vv incidents

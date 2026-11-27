@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>stdnum-vv: Verification and Validation of python-stdnum</title>
+<style>
+  @page { size: A4; margin: 20mm 19mm 20mm 19mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1b1f24; }
+  h1 { font-size: 21pt; margin: 0 0 8pt; line-height: 1.2; color: #1a365d; }
+  h2 { font-size: 14pt; margin: 18pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.5px solid #2b6cb0; color: #1a365d; page-break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #1a365d; page-break-after: avoid; }
+  p { margin: 0 0 7pt; text-align: justify; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 9.4pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #c7ced6; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #edf2f7; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  figure { margin: 8pt 0 12pt; text-align: center; page-break-inside: avoid; }
+  figcaption { font-size: 9pt; color: #4a5568; margin-top: 3pt; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #f4f6f8; padding: 0 2px; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; background: #f4f6f8; border: 1px solid #e2e8f0; padding: 6pt 8pt; line-height: 1.35; page-break-inside: avoid; white-space: pre-wrap; margin: 4pt 0 8pt; }
+  pre.term { background: #1a202c; color: #e2e8f0; border-color: #1a202c; }
+  pre.term .bad { color: #feb2b2; font-weight: 600; }
+  pre.term .ok { color: #9ae6b4; }
+  pre.term .dim { color: #a0aec0; }
+  .title-page { height: 250mm; display: flex; flex-direction: column; justify-content: center; page-break-after: always; }
+  .title-page .course { font-size: 11.5pt; color: #2b6cb0; font-weight: 600; letter-spacing: .5px; margin-bottom: 18pt; }
+  .title-page .sub { font-size: 12pt; color: #4a5568; margin-bottom: 34pt; }
+  .meta td { border: none; padding: 3pt 14pt 3pt 0; font-size: 11pt; }
+  .todo { background: #fff3bf; }
+  .pb { page-break-before: always; }
+  ul, ol { margin: 0 0 7pt 18pt; padding: 0; }
+  li { margin-bottom: 2pt; }
+  .toc a { color: inherit; text-decoration: none; }
+  .small { font-size: 9pt; color: #4a5568; }
+</style>
+</head>
+<body>
+
+<!-- ================================================================ TITLE -->
+<div class="title-page">
+  <div class="course">SEN4015 ADVANCED PROGRAMMING WITH PYTHON · FINAL PROJECT REPORT</div>
+  <h1>stdnum-vv: Verification and Validation of python-stdnum</h1>
+  <div class="sub">A Python toolkit and test suite that verifies the open-source validators for
+  T.C. Kimlik No, Turkish tax numbers (VKN) and IBAN, and the defects it found</div>
+  <table class="meta">
+    <tr><td><b>Group members</b></td><td>Kerem Gürcan<br>Abdullabek Atajanov</td></tr>
+    <tr><td><b>Instructor</b></td><td>Derya Bodur</td></tr>
+    <tr><td><b>Submission date</b></td><td>27 November 2026</td></tr>
+    <tr><td><b>System under test</b></td><td>python-stdnum 2.2 (commit <code>52d3162</code>), github.com/arthurdejong/python-stdnum</td></tr>
+    <tr><td><b>Source code</b></td><td>https://github.com/keremgurcan/stdnum-vv<br>(also attached as <code>stdnum-vv.zip</code>)</td></tr>
+  </table>
+</div>
+
+<!-- ================================================================ ABSTRACT -->
+<h2 style="margin-top:0">Abstract</h2>
+<p>Identity and bank numbers are validated in almost every Turkish information system, from
+KYC checks and e-invoicing to payroll. Many Python projects delegate this job to
+<b>python-stdnum</b>, a widely used open-source library. We asked whether its validators for the
+T.C. Kimlik No (TCKN), the tax number (VKN) and the IBAN can be trusted, and we built the tools
+to answer the question. Our package <b>stdnum_vv</b> contains several components. It provides
+independent re-implementations of the official specifications that explain every check
+step by step, and an analysis of how many typing errors each checksum catches. It includes an
+AST-based mutation-testing engine written from scratch, an executable registry of the defects
+found, and a command-line interface for demonstration and daily use. On top of the package, a
+test suite of 249 cases applies functional, structural, property-based, differential,
+combinatorial and regression testing. The suite reaches <b>100 % statement and branch
+coverage</b> of the library modules and detects 146 of 147 valid mutants
+(<b>99.3 % mutation score</b>). It also found two
+real defects that every coverage criterion missed. <code>iban.validate()</code> accepts IBANs
+with letters as check digits (<code>TRLY0006100519786457841326</code>), and it accepts check
+digits 00, 01 and 99, which ISO 13616 forbids. We wrote a two-line fix and verified it against
+the library's own 405 tests, and it applies cleanly to the current upstream version.</p>
+
+<h3>Contents</h3>
+<ol class="toc">
+  <li><a href="#s1">Introduction</a></li>
+  <li><a href="#s2">Methodology</a></li>
+  <li><a href="#s3">Implementation</a></li>
+  <li><a href="#s4">Results and Evaluation</a></li>
+  <li><a href="#s5">Conclusion and Future Work</a></li>
+  <li><a href="#ref">References</a></li>
+  <li><a href="#appA">Appendix A – How to run the project</a></li>
+  <li><a href="#appB">Appendix B – Student AI Declaration</a></li>
+</ol>
+
+<!-- ================================================================ 1 -->
+<h2 id="s1" class="pb">1. Introduction</h2>
+
+<h3>1.1 Purpose</h3>
+<p>The purpose of this project is to <b>verify</b> (is the code implemented correctly?) and
+<b>validate</b> (does it do what users need?) the python-stdnum validators for three
+identifiers used in Turkey. We also wanted to build reusable Python tooling for the job, instead
+of writing a one-off set of tests. The result is a package that anyone can run against a new
+version of the library to see whether it still behaves correctly.</p>
+
+<h3>1.2 Motivation</h3>
+<p>A validator that accepts an invalid number is a quiet failure. The application stores the
+value, and the error appears much later, for example when a bank rejects a payment or a tax
+office rejects an invoice. Check-digit algorithms look simple, but they are easy to get subtly
+wrong: modular arithmetic with negative numbers, Unicode digits that look like ASCII, or rules
+that exist only in one standard. python-stdnum is a mature library with 100 % line coverage in
+its own test suite. That made it a good test of a real question: <i>does high coverage mean the
+code is correct?</i> Our results show that it does not.</p>
+
+<h3>1.3 Objectives</h3>
+<ol>
+  <li><b>O1 – Independent oracles.</b> Implement the NVI, GIB and ISO 13616 / ISO 7064 rules
+  independently of the library, so that the library can be compared against the specification.</li>
+  <li><b>O2 – Systematic testing.</b> Design test cases with several complementary techniques and
+  measure their adequacy (coverage, mutation score).</li>
+  <li><b>O3 – Own tooling.</b> Build the tools that do not exist for our setting, such as a
+  mutation-testing engine that runs on Windows, as a tested, typed Python package with a CLI.</li>
+  <li><b>O4 – Fitness for purpose.</b> Quantify how well each checksum scheme detects real
+  typing errors.</li>
+  <li><b>O5 – Contribution.</b> Report every defect reproducibly and propose verified fixes.</li>
+</ol>
+
+<!-- ================================================================ 2 -->
+<h2 id="s2">2. Methodology</h2>
+
+<h3>2.1 Choice and pinning of the system under test</h3>
+<p>The project builds on an existing open-source project, as the assignment allows, and extends it
+with our own tooling. We cloned python-stdnum, pinned it to release <b>2.2</b> (commit
+<code>52d3162</code>) for reproducibility, and installed it in editable mode. Our tests target four
+modules: <code>stdnum.tr.tckimlik</code>, <code>stdnum.tr.vkn</code>, <code>stdnum.iban</code> and
+<code>stdnum.iso7064.mod_97_10</code>, which together have 119 statements and 28 branches. The
+library code itself is <b>never modified</b>. Mutants and candidate fixes are injected at import
+time instead (Section 3.4).</p>
+
+<h3>2.2 Design approach</h3>
+<p>The central idea is the <b>test oracle</b>: a test is only as good as its knowledge of the
+correct answer. Instead of copying expected values from the library's output, we wrote the
+specifications a second time, from the official documents and without reading the library
+code. This allows <b>differential testing</b>: thousands of generated inputs are given to both
+implementations, and every disagreement is investigated. Around this core we applied the
+classical techniques, each chosen for what it is good at (Table 1). Mutation testing then
+measured how good the resulting suite is.</p>
+
+<table>
+  <tr><th style="width:22%">Technique</th><th style="width:38%">What it targets</th><th>How it is applied here</th></tr>
+  <tr><td>Functional (black-box)</td><td>Behaviour required by the specification</td><td>Equivalence partitioning, boundary values, decision table for the exception raised</td></tr>
+  <tr><td>Structural (white-box)</td><td>Every statement, branch and condition of the code</td><td>Branch coverage, MC/DC for compound decisions, loop coverage (0/1/many)</td></tr>
+  <tr><td>Property-based + differential</td><td>Invariants over huge input spaces</td><td>Hypothesis generates inputs; results compared with the oracles</td></tr>
+  <tr><td>Combinatorial (pairwise)</td><td>Interactions between input notations</td><td>Six factors of IBAN notation (case, separators, grouping, …)</td></tr>
+  <tr><td>Regression</td><td>Unwanted behaviour changes after upgrades</td><td>Upstream doctests + a recorded snapshot of 1,150 inputs</td></tr>
+  <tr><td>Error-detection analysis</td><td>Fitness of each checksum for its purpose</td><td>All single substitutions and adjacent transpositions, exhaustively</td></tr>
+  <tr><td>Mutation testing</td><td>Adequacy of the test suite itself</td><td>Our own AST mutation engine, 148 mutants</td></tr>
+</table>
+<p class="small" style="text-align:center">Table 1 – Testing techniques and their roles.</p>
+
+<h3>2.3 Specifications used</h3>
+<ul>
+  <li><b>TCKN (NVI):</b> 11 digits, first digit ≠ 0,
+  d10 = (7·(d1+d3+d5+d7+d9) − (d2+d4+d6+d8)) mod 10, d11 = (d1+…+d10) mod 10.</li>
+  <li><b>VKN (GIB):</b> for k = 1..9 with p = 10 − k: t = (d<sub>k</sub> + p) mod 10,
+  u = t·2<sup>p</sup> mod 9 (replaced by 9 if t ≠ 0 and u = 0); d10 = (10 − Σu mod 10) mod 10.</li>
+  <li><b>IBAN (ISO 13616-1, ISO 7064 MOD 97-10):</b> country code, <b>two numeric check digits in
+  02..98</b>, a BBAN whose structure comes from the SWIFT registry, and
+  N mod 97 = 1 after the first four characters are moved to the end and letters are replaced by 10..35.</li>
+</ul>
+
+<h3>2.4 Tools and technologies</h3>
+<table>
+  <tr><th style="width:32%">Tool / library</th><th>Role</th></tr>
+  <tr><td>Python 3.13 standard library: <code>ast</code>, <code>dataclasses</code>, <code>enum</code>, <code>re</code>, <code>argparse</code>, <code>subprocess</code>, <code>concurrent.futures</code>, <code>importlib</code>, <code>doctest</code></td><td>The whole <code>stdnum_vv</code> package (no third-party runtime dependency apart from python-stdnum)</td></tr>
+  <tr><td>pytest, pytest-cov / coverage.py</td><td>Test runner, markers per technique, statement and branch coverage</td></tr>
+  <tr><td>Hypothesis</td><td>Property-based test generation with shrinking to minimal counter-examples</td></tr>
+  <tr><td>allpairspy</td><td>Generation of the pairwise combinatorial test set</td></tr>
+  <tr><td>ruff, mypy (<code>--strict</code>)</td><td>Static analysis and static type checking of our own code</td></tr>
+  <tr><td>Git, setuptools (<code>pyproject.toml</code>)</td><td>Version control of the SUT; packaging and the <code>stdnum-vv</code> console script</td></tr>
+</table>
+<p>A ready-made mutation tool was not an option. <code>mutmut</code> does not run natively on Windows,
+and <code>cosmic-ray</code> requires a session database and configuration that hide the mechanism. Since
+we also wanted to understand and explain how mutation testing works, we implemented it ourselves
+with the <code>ast</code> module.</p>
+
+<!-- ================================================================ 3 -->
+<h2 id="s3" class="pb">3. Implementation</h2>
+
+<h3>3.1 System architecture</h3>
+<figure>
+<svg width="650" height="262" viewBox="0 0 650 262" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="11.5">
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a5568"/></marker></defs>
+  <rect x="5" y="5" width="640" height="40" rx="6" fill="#e6fffa" stroke="#2c7a7b"/>
+  <text x="325" y="22" text-anchor="middle" font-weight="600">Command-line interface  (python -m stdnum_vv)</text>
+  <text x="325" y="38" text-anchor="middle" font-size="10.5">check · incidents · generate · analyze · mutate</text>
+  <g fill="#ebf4ff" stroke="#2b6cb0">
+    <rect x="5" y="62" width="150" height="56" rx="6"/><rect x="168" y="62" width="150" height="56" rx="6"/>
+    <rect x="331" y="62" width="150" height="56" rx="6"/><rect x="494" y="62" width="151" height="56" rx="6"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="80" y="82" font-weight="600">oracles.py</text><text x="80" y="97" font-size="10">specs → Verdict</text><text x="80" y="110" font-size="10">(valid, rule, steps)</text>
+    <text x="243" y="82" font-weight="600">detection.py</text><text x="243" y="97" font-size="10">substitution /</text><text x="243" y="110" font-size="10">transposition analysis</text>
+    <text x="406" y="82" font-weight="600">mutation/</text><text x="406" y="97" font-size="10">operators.py (AST)</text><text x="406" y="110" font-size="10">runner.py (subprocess)</text>
+    <text x="569" y="82" font-weight="600">incidents.py</text><text x="569" y="97" font-size="10">executable defect</text><text x="569" y="110" font-size="10">registry</text>
+  </g>
+  <text x="325" y="133" text-anchor="middle" font-size="10" fill="#4a5568">package stdnum_vv (our code, typed, mypy --strict)</text>
+  <rect x="5" y="143" width="640" height="46" rx="6" fill="#faf5ff" stroke="#6b46c1"/>
+  <text x="325" y="161" text-anchor="middle" font-weight="600">Test suite (pytest, 249 cases)</text>
+  <text x="325" y="178" text-anchor="middle" font-size="10.5">functional · structural · property/differential · combinatorial · regression · analysis · known defects · tooling</text>
+  <rect x="5" y="206" width="420" height="50" rx="6" fill="#fffaf0" stroke="#c05621"/>
+  <text x="215" y="226" text-anchor="middle" font-weight="600">python-stdnum 2.2 (./upstream, never modified)</text>
+  <text x="215" y="243" text-anchor="middle" font-size="10.5">tr.tckimlik · tr.vkn · iban · iso7064.mod_97_10</text>
+  <rect x="440" y="206" width="205" height="50" rx="6" fill="#fff5f5" stroke="#c53030"/>
+  <text x="542" y="226" text-anchor="middle" font-weight="600">conftest.py import hook</text>
+  <text x="542" y="243" text-anchor="middle" font-size="10.5">swaps in mutant / patched module</text>
+  <line x1="325" y1="45" x2="325" y2="60" stroke="#4a5568" marker-end="url(#a)"/>
+  <line x1="325" y1="189" x2="325" y2="204" stroke="#4a5568" marker-end="url(#a)"/>
+  <line x1="406" y1="118" x2="406" y2="141" stroke="#4a5568" marker-end="url(#a)"/>
+  <line x1="440" y1="231" x2="427" y2="231" stroke="#4a5568" marker-end="url(#a)"/>
+</svg>
+<figcaption>Figure 1 – Architecture. The CLI and the test suite use the same package; the mutation runner re-runs the suite with a mutated library module injected.</figcaption>
+</figure>
+
+<h3>3.2 Independent oracles (<code>oracles.py</code>)</h3>
+<p>Each checker returns a frozen data class instead of a bare boolean:</p>
+<pre>@dataclass(frozen=True)
+class Verdict:
+    kind: str
+    number: str
+    valid: bool
+    rule: str | None = None                 # first rule that failed
+    steps: tuple[str, ...] = ()             # trace of the computation
+    def __bool__(self) -> bool:             # `if check_tckn(x):` still works
+        return self.valid</pre>
+<p>A small <code>_Trace</code> helper collects the intermediate values (sums, remainders, expected
+digit) while the rules are checked in order. It finishes with <code>fail(rule)</code> or
+<code>ok()</code>, so every early exit produces a complete explanation. The same verdict serves three
+purposes. Tests use <code>valid</code>, the CLI prints <code>steps</code>, and differential tests report
+<code>rule</code> when the library disagrees. The IBAN oracle takes keyword-only options
+(<code>iso_check_digit_range</code>, <code>tr_reserved_digit</code>), so stricter or looser readings of
+the standard can be compared explicitly.</p>
+
+<h3>3.3 Error-detection analysis (<code>detection.py</code>)</h3>
+<p>A <code>Scheme</code> data class bundles a sampler, the validator under test, the first position that
+may be corrupted, and an admissibility predicate. A TCKN corrupted to start with 0 is excluded,
+because it is rejected for its format, not by the checksum. Generators (<code>substitutions</code>,
+<code>transpositions</code>) produce every single-error variant lazily. <code>measure()</code> returns
+<code>Rate</code> objects and the list of undetected transpositions. Valid samples are generated
+by the <b>oracles</b>, so the library under test never produces its own test data.</p>
+
+<h3>3.4 Mutation-testing engine (<code>mutation/</code>)</h3>
+<p><b>Operators.</b> <code>operators.py</code> parses a library module with <code>ast.parse</code> and walks it
+with an <code>ast.NodeTransformer</code> subclass. Every node that offers a mutation (arithmetic,
+relational and logical operators, <code>not</code>, integer and string constants, <code>raise</code>
+statements) receives a sequential number. To create mutant <i>k</i>, the same walk is repeated and
+only option <i>k</i> is applied. The result is turned back into source with <code>ast.unparse</code>.
+Docstrings are excluded by collecting the <code>id()</code> of their constant nodes. Functions that need
+network access (<code>check_kps</code>) are skipped. The operator kinds form a <code>StrEnum</code>, and
+<code>_apply</code> dispatches with structural pattern matching (<code>match</code> / <code>case</code>).</p>
+<p><b>Injection without touching the library.</b> The runner writes each mutant to a work directory and
+starts <code>pytest</code> in a subprocess with two environment variables. Before any test imports the
+library, <code>tests/conftest.py</code> loads the mutant with
+<code>importlib.util.spec_from_file_location</code>, registers it in <code>sys.modules</code> and sets it as
+an attribute of the parent package. A modern <code>from stdnum.iso7064 import mod_97_10</code> inside
+<code>iban.py</code> therefore receives the mutant too. An assertion checks that the injected module's
+<code>__file__</code> is the mutant file, so a mis-configured run cannot silently test the original.</p>
+<p><b>Running and scoring.</b> Mutants run in parallel with a <code>ThreadPoolExecutor</code>. Threads are
+sufficient because each worker only waits on its own subprocess. Outcomes are classified from the pytest
+exit code: 1 = killed, 0 = survived, timeout, and any other code = <i>incompetent</i> mutant. A mutant that
+crashes at import is not "detected by a test", so it is excluded from the score. Before mutating, the
+runner checks that the unmutated module passes the selected tests; otherwise every mutant would be
+counted as killed. <code>ModuleResult</code> and <code>MutationRun</code> compute scores with
+<code>collections.Counter</code> and render the Markdown report.</p>
+
+<h3>3.5 Executable defect registry and CLI</h3>
+<p><code>incidents.py</code> stores every defect as an <code>Incident</code> data class with the expected outcome
+and a <code>probe</code> callable that reproduces it against the installed library. <code>is_open()</code>
+compares the two, so after an upgrade the same list shows which defects have been fixed. The CLI is
+built with <code>argparse</code> sub-commands. Every command is a small function
+<code>cmd_x(args, out)</code> that writes to an injectable text stream, which makes the CLI testable with
+<code>io.StringIO</code>. <code>main()</code> returns an exit code (2 if any library/specification
+disagreement is found), so the tool can also be used in scripts and CI. It is installed as the
+console script <code>stdnum-vv</code> through <code>pyproject.toml</code>.</p>
+
+<h3>3.6 Test suite organisation</h3>
+<p>Each technique is a pytest <b>marker</b> (<code>functional</code>, <code>structural</code>,
+<code>property</code>, <code>combinatorial</code>, <code>regression</code>, <code>analysis</code>,
+<code>known_defect</code>, <code>tooling</code>), so any technique can be run alone or scored alone
+by the mutation engine. Test cases carry IDs (e.g. <code>TCKN-BVA-01</code>, <code>ST-TCKN-03 A=F
+B=T</code>) through <code>pytest.param(id=…)</code>, and <code>tools/export_test_cases.py</code> uses
+pytest's plugin hooks to export the complete catalogue. Open defects are written as tests of the
+<i>correct</i> behaviour and marked <code>xfail(strict=True, raises=AssertionError)</code>. The suite
+stays green while a defect is open. As soon as a library release fixes it, the unexpected pass fails
+the run and signals that the test should move to the regression suite. Hypothesis has three profiles:
+default, a fast deterministic one used by the mutation engine, and a thorough one with 5,000
+examples.</p>
+
+<h3>3.7 Advanced Python techniques used</h3>
+<table>
+  <tr><th style="width:34%">Technique</th><th>Where and why</th></tr>
+  <tr><td>AST manipulation (<code>ast.parse</code>, <code>NodeTransformer</code>, <code>ast.unparse</code>)</td><td>Mutation operators work on syntax trees rather than text, so mutants are always syntactically valid</td></tr>
+  <tr><td>Import system (<code>importlib.util</code>, <code>sys.modules</code>)</td><td>Run-time replacement of a library module by a mutant or a candidate fix</td></tr>
+  <tr><td>Concurrency (<code>ThreadPoolExecutor</code>) + <code>subprocess</code></td><td>Parallel, isolated test runs per mutant with time-outs</td></tr>
+  <tr><td>Frozen data classes, <code>StrEnum</code>, structural pattern matching</td><td><code>Verdict</code>, <code>Mutant</code>, <code>Incident</code>, <code>Scheme</code>, <code>Rate</code>; <code>Operator</code> and <code>Outcome</code> enums; <code>match</code> in <code>_apply</code></td></tr>
+  <tr><td>Generators and lazy iteration</td><td><code>substitutions()</code> / <code>transpositions()</code>; Hypothesis strategies built with <code>map</code> / <code>filter</code></td></tr>
+  <tr><td>First-class functions and closures</td><td>Validators and samplers stored in data classes; <code>Incident.probe</code> callables; progress callbacks</td></tr>
+  <tr><td>Dunder methods and properties</td><td><code>Verdict.__bool__</code>; computed <code>score</code> / <code>percent</code> properties</td></tr>
+  <tr><td>Type hints, <code>mypy --strict</code></td><td>The whole package is fully annotated and passes strict type checking</td></tr>
+  <tr><td>Packaging and CLI</td><td><code>pyproject.toml</code>, <code>__main__.py</code>, console script, <code>argparse</code> sub-commands</td></tr>
+  <tr><td>Advanced testing</td><td>Property-based testing, parametrisation with IDs, markers, strict xfail, <code>monkeypatch</code>, <code>tmp_path</code>, plugin hooks, doctest integration</td></tr>
+</table>
+
+<h3>3.8 Size and code quality</h3>
+<p>Our own code consists of the <code>stdnum_vv</code> package (about 1,000 lines in 8 modules), the test
+suite (about 1,400 lines in 12 test modules) and two helper tools (about 140 lines). <code>ruff</code> reports
+no findings, and <code>mypy --strict</code> reports no errors. The package has 98 % branch-aware coverage and is tested by its own 62
+<code>tooling</code> tests. These test the oracles against published example numbers and the mutation
+operators on a synthetic module. They also cover score computation and every CLI command, and include
+an end-to-end mutation run on the VKN module.</p>
+
+<!-- ================================================================ 4 -->
+<h2 id="s4" class="pb">4. Results and Evaluation</h2>
+
+<h3>4.1 Demonstration</h3>
+<p>The CLI shows the core idea in one command. Both numbers below are checked by python-stdnum and by
+our specification oracle. The first is a genuine error that both reject, with the failing rule and
+the computation shown. The second is a malformed IBAN that the library accepts:</p>
+<pre class="term"><span class="dim">&gt; python -m stdnum_vv check 17291716061 TRLY0006100519786457841326</span>
+17291716061  [TCKN]
+  python-stdnum : INVALID (InvalidChecksum)
+  specification : INVALID - 11th digit (second check digit) is wrong
+      odd positions 1,3,5,7,9: sum = 5; even positions 2,4,6,8: sum = 29
+      d10 = (7*5 - 29) mod 10 = 6   (number has 6)
+      d11 = (sum of first 10 digits = 40) mod 10 = 0   (number has 1)
+      FAIL: 11th digit (second check digit) is wrong
+
+TRLY0006100519786457841326  [IBAN]
+  python-stdnum : <span class="bad">VALID (valid)</span>
+  specification : INVALID - check digits must be two decimal digits
+      country = TR, check digits = LY, BBAN = 0006100519786457841326
+      FAIL: check digits must be two decimal digits
+<span class="bad">  &gt;&gt;&gt; DISAGREEMENT: python-stdnum deviates from the specification - known incident INC-01</span></pre>
+
+<h3>4.2 Test results by technique</h3>
+<table>
+  <tr><th>Technique (marker)</th><th class="n">Cases</th><th>Result</th></tr>
+  <tr><td>Functional – EP, BVA, decision table</td><td class="n">83</td><td>all pass; alone they reach 97 % branch coverage</td></tr>
+  <tr><td>Structural – branch, MC/DC, loops</td><td class="n">26</td><td>all pass; 100 % statement and branch coverage</td></tr>
+  <tr><td>Property-based and differential</td><td class="n">25</td><td>all pass; one property refuted during design (R-02)</td></tr>
+  <tr><td>Combinatorial (pairwise)</td><td class="n">22</td><td>21 cases instead of 768 exhaustive combinations; all pass</td></tr>
+  <tr><td>Regression</td><td class="n">10</td><td>upstream doctests + 1,150-input snapshot; all pass</td></tr>
+  <tr><td>Error-detection analysis</td><td class="n">4</td><td>exact agreement with Theorem 3 (Section 4.4)</td></tr>
+  <tr><td>Known defects (strict xfail)</td><td class="n">17</td><td>5 sanity checks pass; 12 tests fail exactly as the defects predict</td></tr>
+  <tr><td>Tooling (our own package)</td><td class="n">62</td><td>all pass</td></tr>
+  <tr><td><b>Total</b></td><td class="n"><b>249</b></td><td><b>237 passed, 12 expected failures</b> (≈ 1 min)</td></tr>
+</table>
+
+<h3>4.3 Test adequacy: coverage versus mutation score</h3>
+<p>Branch coverage of the four library modules is <b>100 %</b> (119 statements, 28 branches;
+<code>check_kps</code>, which needs the online NVI service, is excluded by the library itself). Coverage
+only shows that code was <i>executed</i>. Mutation testing shows whether the tests would notice if the code
+were <i>wrong</i>:</p>
+<table>
+  <tr><th>Tests used</th><th class="n">tckimlik (40)</th><th class="n">vkn (36)</th><th class="n">mod_97_10 (18)</th><th class="n">iban (54)</th><th class="n">Score</th></tr>
+  <tr><td>Functional only</td><td class="n">39</td><td class="n">36</td><td class="n">17</td><td class="n">53</td><td class="n">98.6 %</td></tr>
+  <tr><td>Structural only</td><td class="n">39</td><td class="n">31</td><td class="n">17</td><td class="n">48</td><td class="n">91.8 %</td></tr>
+  <tr><td>Property-based only</td><td class="n">38</td><td class="n">35</td><td class="n">18</td><td class="n">44</td><td class="n">91.8 %</td></tr>
+  <tr><td><b>Whole suite</b></td><td class="n"><b>39</b></td><td class="n"><b>36</b></td><td class="n"><b>18</b></td><td class="n"><b>53</b></td><td class="n"><b>99.3 %</b></td></tr>
+</table>
+<p class="small">Killed mutants per module; one IBAN mutant (an empty registry name) crashes at import, so it is
+incompetent and excluded. The only survivor replaces the WSDL URL used by <code>check_kps</code>, code that
+cannot be exercised offline.</p>
+<p>The structural tests reach 100 % branch coverage yet kill only 91.8 % of the mutants. Branch coverage
+executes a line once, but it does not require checking that the computed value is right. The techniques
+complement each other: each one kills mutants that the others miss.</p>
+
+<h3>4.4 Fitness for purpose: error detection of the checksums</h3>
+<pre class="term"><span class="dim">&gt; python -m stdnum_vv analyze --sample 1000</span>
+scheme               substitutions            transpositions
+tckimlik      98000/98000   100.00 %     8029/8900     90.21 %
+vkn           90000/90000   100.00 %     7800/8111     96.17 %
+iban_tr       54000/54000   100.00 %     5196/5196    100.00 %</pre>
+<p>All three schemes detect every single-digit typing error. Swapped neighbours are a different story.
+The IBAN catches all of them, but the TCKN misses about one in ten. We proved why (see
+<code>docs/FORMAL_VERIFICATION.md</code>). The weights 3,1,3,1,… change the check equation by
+2(a − b) mod 10 when neighbours a, b are swapped. This is zero exactly when |a − b| = 5, so a swap
+such as 1↔6 inside the first ten digits can never be detected. The test asserts that the set of undetected
+swaps is <i>exactly</i> the predicted set. Our first hypothesis covered only digits 1–9; the measurement
+refuted it for the pair 9/10 (incident R-01). The same proofs show that stdnum's TCKN formula is equivalent to
+the NVI formula (7 ≡ −3 mod 10) and that the last digit of every valid TCKN is even.</p>
+
+<h3>4.5 Defects found in python-stdnum</h3>
+<table>
+  <tr><th>ID</th><th>Defect</th><th>Severity</th><th>Found by</th></tr>
+  <tr><td>INC-01</td><td><code>iban.validate</code> accepts letters as check digits, e.g. <code>TRLY0006…</code> (19 letter pairs pass for this BBAN)</td><td>High</td><td>exploratory / differential</td></tr>
+  <tr><td>INC-02</td><td>Accepts check digits 00, 01, 99 (≡ 97, 98, 02 mod 97); ISO 13616 allows only 02–98</td><td>Medium</td><td>differential (Hypothesis)</td></tr>
+  <tr><td>INC-03</td><td><code>mod_97_10</code> accepts Arabic-Indic digits (masked in IBAN by a regex)</td><td>Low</td><td>exploratory</td></tr>
+  <tr><td>INC-04</td><td><code>util.isdigits('123\n')</code> is <code>True</code>: regex uses <code>$</code> instead of <code>\Z</code> (masked)</td><td>Low</td><td>code review</td></tr>
+  <tr><td>INC-05</td><td>Turkish IBAN reserved digit not checked (no <code>tr/iban.py</code> module)</td><td>Low</td><td>specification review</td></tr>
+  <tr><td>INC-06</td><td><code>compact()</code> docstring promises separator removal; spaces are rejected</td><td>Observation</td><td>functional (EP)</td></tr>
+</table>
+<p>The two IBAN defects survive 100 % branch coverage and the library's own 405 tests. They were found
+because our tests compared the library with an independent reading of the standard. <b>Proposed fix:</b>
+after the country lookup in <code>iban.validate()</code>, require <code>isdigits(number[2:4])</code> and
+<code>2 &lt;= int(number[2:4]) &lt;= 98</code>. We loaded the patched module through our injection hook and
+confirmed that all 7 INC-01/02 tests then pass. The library's complete suite (405 tests) still passes with 100 %
+branch coverage, and the patch applies cleanly to the current upstream master. The first version of the fix
+broke the library's regression test for issue #84 (<code>validate('0001')</code> must report an unknown
+country), so our regression suite caught a regression in our own fix (R-05). An issue text and the patch are
+ready in <code>docs/</code>.</p>
+
+<h3>4.6 Defects found in our own work</h3>
+<p>Verification applies to the verifier too. Five incidents in our own artefacts were found and fixed:</p>
+<ul>
+  <li><b>R-01</b> Wrong analytical hypothesis (transpositions in digits 1–9 only), refuted by measurement.</li>
+  <li><b>R-02</b> Property "every single substitution is detected" was too strong for IBAN letters. Hypothesis found
+  <code>…BS3R…</code> → <code>…BS36…</code>, which stays valid because a letter expands to two digits in MOD 97-10.
+  This is a limitation of ISO 7064 itself.</li>
+  <li><b>R-03</b> Test data error: an unknown-country IBAN without a valid checksum tested the wrong rule.</li>
+  <li><b>R-04</b> The first mutation run reported an implausible 85 %. Mutant numbers were shifted because the docstring
+  skip-list came from a different copy of the tree, so some "mutants" were identical to the original. The engine now
+  refuses any mutant that equals the original.</li>
+  <li><b>R-05</b> The first upstream fix changed the exception type for <code>'0001'</code> (Section 4.5).</li>
+</ul>
+
+<h3>4.7 Evaluation against the objectives</h3>
+<table>
+  <tr><th>Objective</th><th>Status</th><th>Evidence</th></tr>
+  <tr><td>O1 Independent oracles</td><td>Achieved</td><td><code>oracles.py</code> tested against published examples; agrees with the library on all inputs except the defects</td></tr>
+  <tr><td>O2 Systematic testing</td><td>Achieved</td><td>249 cases, 7 techniques, 100 % branch coverage, 99.3 % mutation score</td></tr>
+  <tr><td>O3 Own tooling</td><td>Achieved</td><td><code>stdnum_vv</code> package, CLI, mutation engine; <code>mypy --strict</code> and ruff clean; 62 tooling tests</td></tr>
+  <tr><td>O4 Fitness for purpose</td><td>Achieved</td><td>Exhaustive error-detection analysis with a proven explanation</td></tr>
+  <tr><td>O5 Contribution</td><td>Achieved</td><td>6 reproducible incidents; verified upstream patch and issue text</td></tr>
+</table>
+
+<h3>4.8 Limitations</h3>
+<ul>
+  <li>Only four modules of python-stdnum are covered; the library has more than 200.</li>
+  <li>The IBAN oracle knows seven countries of the SWIFT registry (enough for the generated tests, not a full registry).</li>
+  <li>The online NVI check (<code>check_kps</code>) is not tested; it needs a network service with real personal data.</li>
+  <li>Mutation testing uses six operator classes; equivalent mutants are classified by hand.</li>
+</ul>
+
+<!-- ================================================================ 5 -->
+<h2 id="s5">5. Conclusion and Future Work</h2>
+<h3>5.1 Conclusion</h3>
+<p>We built <b>stdnum_vv</b>, a typed and tested Python package with a command-line interface, and used it to
+verify and validate the Turkish ID, tax-number and IBAN validators of python-stdnum. A well-maintained library
+with full coverage still contained two real defects. Our suite found them because it compared the code with an
+independent reading of the standard. We proposed a fix, verified it against the library's own tests, and it is
+ready to be reported upstream.</p>
+
+<h3>5.2 Lessons learned</h3>
+<ul>
+  <li><b>Coverage is necessary but not sufficient.</b> 100 % branch coverage missed defects that a differential oracle
+  found, and structural tests alone killed fewer mutants than functional tests.</li>
+  <li><b>The oracle is the hard part.</b> Writing the specification a second time, independently, provided most of the
+  value of the project.</li>
+  <li><b>Measure, then prove.</b> Exhaustive measurement refuted our first explanation of the TCKN weakness; the corrected
+  theorem now predicts the result exactly.</li>
+  <li><b>Test the testing tools.</b> Our mutation engine once reported a wrong score. A plausibility check revealed it,
+  and the engine now has its own unit and end-to-end tests.</li>
+  <li><b>Python's introspection makes tooling cheap.</b> With <code>ast</code> and <code>importlib</code>, a working
+  mutation-testing engine took about 330 lines.</li>
+</ul>
+
+<h3>5.3 Future work</h3>
+<ul>
+  <li>Submit the issue and patch upstream; add a <code>tr/iban.py</code> module with the reserved-digit rule.</li>
+  <li>Extend the oracles and the suite to more identifiers (e.g. EU VAT numbers) using the same package structure.</li>
+  <li>Add higher-order and statement-deletion operators beyond <code>raise</code>; detect equivalent mutants automatically.</li>
+  <li>Run the suite in CI against every new python-stdnum release, using <code>stdnum-vv incidents</code> as a regression gate.</li>
+</ul>
+
+<!-- ================================================================ REFERENCES -->
+<h2 id="ref">References</h2>
+<ol>
+  <li>de Jong, A. <i>python-stdnum</i>, version 2.2. https://github.com/arthurdejong/python-stdnum</li>
+  <li>ISO 13616-1:2020. <i>Financial services – International bank account number (IBAN) – Part 1: Structure of the IBAN.</i></li>
+  <li>ISO/IEC 7064:2003. <i>Information technology – Security techniques – Check character systems.</i></li>
+  <li>SWIFT. <i>IBAN Registry</i>, release 2026. https://www.swift.com/standards/data-standards/iban</li>
+  <li>T.C. İçişleri Bakanlığı Nüfus ve Vatandaşlık İşleri Genel Müdürlüğü (NVI). <i>T.C. Kimlik No doğrulama</i>. https://tckimlik.nvi.gov.tr</li>
+  <li>Gelir İdaresi Başkanlığı (GİB). <i>Vergi kimlik numarası doğrulama</i>. https://www.turkiye.gov.tr/gib-intvrg-vergi-kimlik-numarasi-dogrulama</li>
+  <li>Ammann, P., Offutt, J. <i>Introduction to Software Testing</i>, 2nd ed. Cambridge University Press, 2016.</li>
+  <li>Jia, Y., Harman, M. "An Analysis and Survey of the Development of Mutation Testing." <i>IEEE Transactions on Software Engineering</i>, 37(5), 649–678, 2011.</li>
+  <li>MacIver, D. R., Hatfield-Dodds, Z., et al. "Hypothesis: A new approach to property-based testing." <i>Journal of Open Source Software</i>, 4(43), 1891, 2019.</li>
+  <li>Python Software Foundation. <i>ast — Abstract Syntax Trees; importlib</i>. https://docs.python.org/3/library/</li>
+  <li>pytest-dev. <i>pytest documentation</i>. https://docs.pytest.org</li>
+</ol>
+<p class="small">No third-party source code was copied into <code>stdnum_vv</code> or the tests. python-stdnum is used
+unmodified as the system under test; the proposed patch is our own work.</p>
+
+<!-- ================================================================ APPENDIX A -->
+<h2 id="appA">Appendix A – How to run the project</h2>
+<pre>git clone https://github.com/keremgurcan/stdnum-vv.git     # or unpack stdnum-vv.zip
+cd stdnum-vv
+python -m venv .venv
+.venv\Scripts\activate                                      # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt                              # python-stdnum 2.2, stdnum_vv, test tools
+
+python -m pytest                                   # all 249 test cases (~1 min)
+python -m pytest -m functional                     # one technique (see pytest.ini markers)
+python -m stdnum_vv check 17291716060 TRLY0006100519786457841326
+python -m stdnum_vv incidents                      # live status of all defects
+python -m stdnum_vv generate tckn -n 5             # valid test numbers
+python -m stdnum_vv analyze --sample 1000          # error-detection analysis
+python -m stdnum_vv mutate                         # mutation testing (~1.5 min)
+python -m ruff check stdnum_vv tests tools; python -m mypy stdnum_vv --strict</pre>
+<p>All commands assume that the virtual environment is activated. GitHub Actions runs the same steps on Ubuntu and Windows for every push (badge on the repository page).</p>
+<p>Folder overview: <code>stdnum_vv/</code> (our package), <code>tests/</code> (test suite), <code>tools/</code>,
+<code>docs/</code> (incident reports, formal proofs, upstream issue and patch), <code>reports/</code> (generated
+coverage, mutation and error-detection results), <code>report/</code> (this report). For offline use the ZIP
+includes an <b>unmodified</b> copy of python-stdnum 2.2 (LGPL-2.1, © Arthur de Jong) in <code>upstream/</code>; it is
+the system under test, not our code. It can also be obtained with
+<code>git clone https://github.com/arthurdejong/python-stdnum.git upstream</code> and <code>git -C upstream checkout 2.2</code>.</p>
+
+<!-- ================================================================ APPENDIX B -->
+<h2 id="appB" class="pb">Appendix B – Student AI Declaration</h2>
+<p class="small">Course: SEN4015 Advanced Programming with Python · Assessment: Final Project ·
+AI use level: Limited and Conditional Use · Group: Kerem Gürcan, Abdullabek Atajanov</p>
+<table>
+  <tr><th style="width:24%">AI tool(s) used</th><td>Claude (Anthropic), used through Claude Code.</td></tr>
+  <tr><th>Purpose of use</th><td>
+    <ul>
+      <li>Explaining library documentation (python-stdnum, Hypothesis, ast, importlib) and the check-digit standards</li>
+      <li>Help with implementing, debugging and reviewing parts of the package and the test suite</li>
+      <li>Suggesting test cases and static-analysis clean-up</li>
+      <li>Drafting and improving the wording of this report</li>
+    </ul></td></tr>
+  <tr><th>How the output was checked</th><td>All AI-assisted code was reviewed, run and tested by both of us (249 test
+  cases, mutation analysis, ruff and mypy). Every number in this report was regenerated by running the project.
+  We discussed the test design decisions and the interpretation of the results.</td></tr>
+</table>
+
+</body>
+</html>

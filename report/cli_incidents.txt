@@ -1,0 +1,25 @@
+INC-01  [High]  Letters accepted in the IBAN check-digit field
+    iban.validate('TRLY0006100519786457841326')
+    expected: InvalidFormat    actual: valid            -> OPEN
+
+INC-02  [Medium]  IBAN check digits 00 / 01 / 99 accepted
+    iban.validate('TR002092209500438690125807')
+    expected: InvalidChecksum  actual: valid            -> OPEN
+
+INC-03  [Low (masked)]  MOD 97-10 accepts non-ASCII (Arabic-Indic) digits
+    mod_97_10.validate('\u0669\u0669...')  # 9999123456789012141490
+    expected: InvalidFormat    actual: valid            -> OPEN
+
+INC-04  [Low (masked)]  util.isdigits() accepts a trailing newline ('$' instead of '\Z')
+    isdigits('123\n')
+    expected: False            actual: True             -> OPEN
+
+INC-05  [Low / enhancement]  Turkish IBAN reserved digit (6th BBAN digit) not checked
+    iban.validate(<TR IBAN with reserved digit 7>)
+    expected: rejected         actual: valid            -> OPEN
+
+INC-06  [Observation]  compact() docstring promises separator removal
+    tckimlik.validate('172 917 160 60')
+    expected: valid            actual: InvalidFormat    -> OPEN
+
+6 of 6 incidents are still open in the installed python-stdnum.
