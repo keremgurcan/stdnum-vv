@@ -1,4 +1,4 @@
-# stdnum-vv: Verification and Validation of python-stdnum
+# stdnum-vv: Testing the T.C. Kimlik No, Tax Number and IBAN Validators of python-stdnum
 
 [![tests](https://github.com/keremgurcan/stdnum-vv/actions/workflows/tests.yml/badge.svg)](https://github.com/keremgurcan/stdnum-vv/actions/workflows/tests.yml)
 

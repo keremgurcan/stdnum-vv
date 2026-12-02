@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>stdnum-vv: Verification and Validation of python-stdnum</title>
+<title>stdnum-vv: Testing the T.C. Kimlik No, Tax Number and IBAN Validators of python-stdnum</title>
 <style>
   @page { size: A4; margin: 20mm 19mm 20mm 19mm; }
   body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1b1f24; }
@@ -39,9 +39,10 @@
 <!-- ================================================================ TITLE -->
 <div class="title-page">
   <div class="course">SEN4015 ADVANCED PROGRAMMING WITH PYTHON · FINAL PROJECT REPORT</div>
-  <h1>stdnum-vv: Verification and Validation of python-stdnum</h1>
-  <div class="sub">A Python toolkit and test suite that verifies the open-source validators for
-  T.C. Kimlik No, Turkish tax numbers (VKN) and IBAN, and the defects it found</div>
+  <h1>stdnum-vv: Testing the T.C. Kimlik No, Tax Number and
+  IBAN Validators of python-stdnum</h1>
+  <div class="sub">A Python toolkit and test suite built for a widely used open-source
+  library, and the defects it found</div>
   <table class="meta">
     <tr><td><b>Group members</b></td><td>Kerem Gürcan<br>Abdullabek Atajanov</td></tr>
     <tr><td><b>Instructor</b></td><td>Derya Bodur</td></tr>
@@ -87,9 +88,9 @@ the library's own 405 tests, and it applies cleanly to the current upstream vers
 <h2 id="s1" class="pb">1. Introduction</h2>
 
 <h3>1.1 Purpose</h3>
-<p>The purpose of this project is to <b>verify</b> (is the code implemented correctly?) and
-<b>validate</b> (does it do what users need?) the python-stdnum validators for three
-identifiers used in Turkey. We also wanted to build reusable Python tooling for the job, instead
+<p>The purpose of this project is to find out whether the python-stdnum validators for three
+identifiers used in Turkey are implemented correctly, and whether they really reject the numbers
+a user would mistype. We also wanted to build reusable Python tooling for the job, instead
 of writing a one-off set of tests. The result is a package that anyone can run against a new
 version of the library to see whether it still behaves correctly.</p>
 
@@ -436,7 +437,7 @@ ready in <code>docs/</code>.</p>
 <h2 id="s5">5. Conclusion and Future Work</h2>
 <h3>5.1 Conclusion</h3>
 <p>We built <b>stdnum_vv</b>, a typed and tested Python package with a command-line interface, and used it to
-verify and validate the Turkish ID, tax-number and IBAN validators of python-stdnum. A well-maintained library
+test the Turkish ID, tax-number and IBAN validators of python-stdnum. A well-maintained library
 with full coverage still contained two real defects. Our suite found them because it compared the code with an
 independent reading of the standard. We proposed a fix, verified it against the library's own tests, and it is
 ready to be reported upstream.</p>
