@@ -33,24 +33,29 @@ if (-not (Test-Path $python)) {
 
 $steps = @(
     @{ Title = 'The bug, in one command'
-       Say   = 'Left: a T.C. Kimlik No with one wrong digit - both sides reject it. Right: an IBAN that python-stdnum accepts and the standard does not.'
+       Say   = @('Left: a T.C. Kimlik No with one wrong digit - both sides reject it.',
+                 'Right: an IBAN that python-stdnum accepts and the standard does not.')
        Args  = @('-m', 'stdnum_vv', 'check', '17291716061', 'TRLY0006100519786457841326') },
 
     @{ Title = 'Every defect we found, reproduced live'
-       Say   = 'Each line runs the real call against the installed library and prints what it actually does right now.'
+       Say   = @('Each line runs the real call against the installed library',
+                 'and prints what it actually does, right now.')
        Args  = @('-m', 'stdnum_vv', 'incidents') },
 
     @{ Title = 'The test suite'
-       Say   = '233 pass. The 12 xfail are the open defects - they are written to pass the day the library is fixed.'
+       Say   = @('233 pass. The 12 xfail are the open defects - each one is',
+                 'written to pass the day the library is fixed.')
        Args  = @('-m', 'pytest', '-q', '-p', 'no:cacheprovider', '-m', 'not analysis') },
 
     @{ Title = 'Our own mutation engine'
-       Say   = 'It breaks the VKN module 36 different ways and reruns the tests against each one.'
+       Say   = @('It breaks the VKN module 36 different ways and reruns the',
+                 'tests against every one of them.')
        Args  = @('-m', 'stdnum_vv', 'mutate', '--module', 'stdnum.tr.vkn', '--select', 'functional',
                  '--report', (Join-Path $env:TEMP 'demo_mutation.md')) },
 
     @{ Title = 'Do the checksums catch real typing mistakes?'
-       Say   = 'Every single-digit substitution and every swap of two neighbours, measured. The T.C. Kimlik No misses about one swap in ten.'
+       Say   = @('Every single-digit typo and every swap of two neighbours,',
+                 'measured. The T.C. Kimlik No misses about one swap in ten.')
        Args  = @('-m', 'stdnum_vv', 'analyze', '--sample', '1000') }
 )
 
@@ -71,13 +76,16 @@ for ($i = 0; $i -lt $steps.Count; $i++) {
     Write-Host ''
     Write-Rule
     Write-Host ("  {0}. {1}" -f $n, $step.Title) -ForegroundColor Cyan
-    Write-Host ("     {0}" -f $step.Say) -ForegroundColor DarkGray
+    foreach ($line in $step.Say) { Write-Host ("     {0}" -f $line) -ForegroundColor DarkGray }
     Write-Rule
     Write-Host ''
     Write-Host ("  > python {0}" -f ($step.Args -join ' ')) -ForegroundColor Yellow
     Write-Host ''
 
-    if (-not $NoPause) { Read-Host '  [Enter] to run' | Out-Null }
+    if (-not $NoPause) {
+        Read-Host '  [Enter] to run' | Out-Null
+        Write-Host ''
+    }
 
     & $python $step.Args
     Write-Host ''
