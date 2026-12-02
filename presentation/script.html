@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>stdnum-vv — presentation script (SEN4015)</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #1b1f24; }
+  h1 { font-size: 19pt; margin: 0 0 4pt; color: #1A365D; }
+  h2 { font-size: 13.5pt; margin: 16pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.5px solid #2B6CB0; color: #1A365D; page-break-after: avoid; }
+  p { margin: 0 0 6pt; }
+  .sub { color: #4A5568; margin-bottom: 12pt; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 10pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #C7CED6; padding: 4pt 7pt; text-align: left; vertical-align: top; }
+  th { background: #EDF2F7; }
+
+  .slide { page-break-inside: avoid; margin: 0 0 14pt; border-left: 4px solid #CBD5E0; padding-left: 12pt; }
+  .slide.k { border-left-color: #2B6CB0; }
+  .slide.a { border-left-color: #B7791F; }
+  .head { font-size: 11pt; font-weight: 700; color: #1A365D; margin-bottom: 1pt; }
+  .who { display: inline-block; font-size: 9pt; font-weight: 700; letter-spacing: .6px;
+         padding: 1pt 7pt; border-radius: 9pt; color: #fff; margin-right: 6pt; }
+  .who.k { background: #2B6CB0; }
+  .who.a { background: #B7791F; }
+  .time { font-size: 9.5pt; color: #718096; }
+  .anchor { background: #FFF8E1; border: 1px solid #E8D48B; border-radius: 4pt;
+            padding: 4pt 8pt; font-size: 10pt; margin: 5pt 0 7pt; }
+  .lines p { margin: 0 0 5pt; font-size: 11.5pt; }
+  .lines b { color: #1A365D; }
+  .note { font-size: 9.5pt; color: #718096; font-style: italic; margin-top: 5pt; }
+
+  .say { font-family: Consolas, "Courier New", monospace; font-size: 10pt; color: #B7791F; }
+  .box { background: #F4F6F8; border: 1px solid #E2E8F0; border-radius: 5pt; padding: 8pt 11pt; margin: 6pt 0 10pt; page-break-inside: avoid; }
+  ul { margin: 0 0 7pt 17pt; padding: 0; }
+  li { margin-bottom: 3pt; }
+  .small { font-size: 9.5pt; color: #4A5568; }
+  .pb { page-break-before: always; }
+
+  .cheat { border: 2px solid #1A365D; border-radius: 8pt; padding: 12pt 16pt; }
+  .cheat h3 { margin: 0 0 8pt; font-size: 14pt; color: #1A365D; }
+  .cheat table { font-size: 11.5pt; }
+  .cheat td:first-child { font-weight: 700; color: #2B6CB0; width: 26%; }
+</style>
+</head>
+<body>
+
+<h1>Presentation script — stdnum-vv</h1>
+<p class="sub">SEN4015 Advanced Programming with Python · Kerem Gürcan &amp; Abdullabek Atajanov · 10 minutes, 10 slides<br>
+The same text is in the speaker notes of every slide, so you can also read it from the presenter view.</p>
+
+<div class="box">
+<p><b>How to use this.</b> Every line is one short sentence — learn them line by line, not as a paragraph.
+Do not memorise word for word. Learn the <b>yellow anchor</b> of each slide; if you remember that one sentence,
+the rest comes by itself. Breathe at every full stop. It is better to speak slowly than to rush.</p>
+<p class="small"><b>Split:</b> Kerem does slides 1–5 (the problem, what we built, the demo).
+Abdullabek does slides 6–10 (how we tested, the results, the defects). Both of you must speak — it is a course rule.</p>
+</div>
+
+<!-- ============================================ KEREM -->
+<h2>Kerem — slides 1 to 5 (about 5 minutes)</h2>
+
+<div class="slide k">
+<p class="head"><span class="who k">KEREM</span> Slide 1 — stdnum-vv <span class="time">· 30 seconds</span></p>
+<div class="anchor">⚑ Anchor: <b>“We tested a library, and we found two real bugs.”</b></div>
+<div class="lines">
+<p>Good morning. I am Kerem Gürcan. This is Abdullabek Atajanov.</p>
+<p>Our project is called <b>stdnum-vv</b>.</p>
+<p>We took an open-source Python library. It checks Turkish ID numbers, tax numbers and IBANs.</p>
+<p>We tested it. And we found <b>two real bugs</b>.</p>
+<p>I will show you one of them in a minute.</p>
+</div>
+<p class="note">Say the project name slowly: “stdnum, V, V”. Look at the audience, not at the screen.</p>
+</div>
+
+<div class="slide k">
+<p class="head"><span class="who k">KEREM</span> Slide 2 — Can we trust it? <span class="time">· 1 minute</span></p>
+<div class="anchor">⚑ Anchor: <b>“Nobody sees a wrong ‘valid’ that day. The bank sees it three months later.”</b></div>
+<div class="lines">
+<p>First, why this matters.</p>
+<p>Almost every system in Turkey checks these three numbers. Banks. E-invoice systems. Payroll software.</p>
+<p>Most Python projects do not write this check themselves. They use a library called <b>python-stdnum</b>.</p>
+<p>So the question is simple. <b>Can we trust it?</b></p>
+<p>This library is well maintained. It already has one hundred percent test coverage.</p>
+<p>But if a validator accepts a wrong number, nobody sees it that day.</p>
+<p>The bank sees it. Three months later.</p>
+</div>
+</div>
+
+<div class="slide k">
+<p class="head"><span class="who k">KEREM</span> Slide 3 — Not only tests, a Python package <span class="time">· 1 minute 15</span></p>
+<div class="anchor">⚑ Anchor: <b>“Five parts, about one thousand lines of our own code.”</b></div>
+<div class="lines">
+<p>We did not only write tests. We built our own Python package. We called it <b>stdnum_vv</b>.</p>
+<p>It has five parts.</p>
+<p><b>Oracles.</b> These are the official rules, written by us.</p>
+<p><b>Detection.</b> It measures how many typing errors each checksum catches.</p>
+<p><b>A mutation engine.</b> Abdullabek will explain this one later.</p>
+<p><b>An incident registry.</b> Every bug we found, as code that runs.</p>
+<p>And a <b>command line tool</b> that brings all of it together.</p>
+<p>About one thousand lines of our own code. All of it typed, and all of it tested.</p>
+</div>
+<p class="note">Point at each card on the screen as you name it. That gives you a rhythm and fills the time.</p>
+</div>
+
+<div class="slide k">
+<p class="head"><span class="who k">KEREM</span> Slide 4 — We wrote the rules twice <span class="time">· 1 minute</span></p>
+<div class="anchor">⚑ Anchor: <b>“If they disagree, one of them is wrong.”</b></div>
+<div class="lines">
+<p>The most important part is the <b>oracle</b>.</p>
+<p>Here is the idea. A test is only as good as its knowledge of the right answer.</p>
+<p>So we never copied the expected values from the library.</p>
+<p>We read the official documents. From NVI, for the ID number. From GİB, for the tax number. And the ISO standard, for the IBAN.</p>
+<p>Then we wrote the rules a second time. Ourselves.</p>
+<p>Now we can give the same number to both of them. <b>If they disagree, one of them is wrong.</b></p>
+</div>
+</div>
+
+<div class="slide k">
+<p class="head"><span class="who k">KEREM</span> Slide 5 — Live demo <span class="time">· 1 minute 15</span></p>
+<div class="anchor">⚑ Anchor: <b>“L and Y are letters. The standard says those two must be digits.”</b></div>
+<div class="lines">
+<p>Let me show you what that looks like.</p>
+<p>This is an IBAN. At first it looks normal.</p>
+<p>But look at the two characters after T R. <b>L and Y.</b> They are letters.</p>
+<p>Those two characters are the check digits, and the standard says they must be digits.</p>
+<p>Our oracle rejects it, and it tells you which rule failed.</p>
+<p>python-stdnum says it is <b>valid</b>.</p>
+<p>This is a real bug, in a library that many companies use every day.</p>
+<p>Now Abdullabek will tell you how we tested, and how we checked our own tests.</p>
+</div>
+<p class="note">If you run it live, type the command <b>before</b> the presentation and leave the terminal ready — press Enter only.
+If anything fails, just talk over the screenshot on the slide; it is the same output.</p>
+</div>
+
+<!-- ============================================ ABDULLABEK -->
+<h2 class="pb">Abdullabek — slides 6 to 10 (about 5 minutes)</h2>
+
+<div class="slide a">
+<p class="head"><span class="who a">ABDULLABEK</span> Slide 6 — 249 test cases, seven techniques <span class="time">· 1 minute 15</span></p>
+<div class="anchor">⚑ Anchor: <b>“Each technique finds a different kind of problem.”</b></div>
+<div class="lines">
+<p>Thank you Kerem.</p>
+<p>We wrote <b>249 test cases</b>. We used seven different techniques, because each one finds a different kind of problem.</p>
+<p><b>Functional testing.</b> We take the inputs from the specification.</p>
+<p><b>Structural testing.</b> We make sure every branch in the code runs.</p>
+<p><b>Property-based testing.</b> A tool called Hypothesis makes thousands of random numbers. We give each one to the library and to our oracle, and we compare. This is how we found the second bug.</p>
+<p><b>Pairwise testing.</b> One IBAN can be written in many ways. Spaces, dashes, lower case. Instead of 768 combinations, we test 21.</p>
+<p>And <b>regression testing</b>, so we notice it if a new version changes behaviour.</p>
+<p>The last twelve tests fail on purpose. Each one documents a bug that is still open.</p>
+</div>
+</div>
+
+<div class="slide a">
+<p class="head"><span class="who a">ABDULLABEK</span> Slide 7 — We broke the library on purpose <span class="time">· 1 minute 15</span></p>
+<div class="anchor">⚑ Anchor: <b>“We break the library on purpose, and check if our tests notice.”</b></div>
+<div class="lines">
+<p>Then we asked a harder question. <b>Are our tests actually any good?</b></p>
+<p>To answer it, we built a <b>mutation testing engine</b>.</p>
+<p>The idea is simple. We break the library on purpose. Then we check if our tests notice.</p>
+<p>We read the source code as a syntax tree, using Python’s <b>ast</b> module.</p>
+<p>Then we change one small thing. Here, we turned “not equal” into “equal”.</p>
+<p>We made <b>148</b> of these broken versions. We call them <b>mutants</b>.</p>
+<p>Then we run the whole test suite against every single one.</p>
+<p>If a test fails, that is good news. We killed the mutant.</p>
+<p>If every test still passes, then our tests have a hole.</p>
+<p>We wrote this ourselves, because the standard tool does not run on Windows.</p>
+</div>
+</div>
+
+<div class="slide a">
+<p class="head"><span class="who a">ABDULLABEK</span> Slide 8 — 100 % coverage is not enough <span class="time">· 1 minute 15</span></p>
+<div class="anchor">⚑ Anchor: <b>“Coverage says the line ran. It does not say the answer was checked.”</b></div>
+<div class="lines">
+<p>And this is our most interesting result.</p>
+<p>Our tests cover one hundred percent of the branches in the library.</p>
+<p>But look at the table.</p>
+<p>The structural tests were written exactly to reach that full coverage. On their own, they only kill <b>91 percent</b> of the mutants.</p>
+<p>The whole suite kills <b>99.3 percent</b>.</p>
+<p>So coverage only tells you that the line was <b>executed</b>. It does not tell you that the answer was <b>checked</b>.</p>
+<p>And here is the important part. Full coverage did not find the two bugs. Comparing the code with the standard found them.</p>
+</div>
+<p class="note">This is the strongest slide of the talk. Slow down here and pause after “checked”.</p>
+</div>
+
+<div class="slide a">
+<p class="head"><span class="who a">ABDULLABEK</span> Slide 9 — Two real defects, and a fix <span class="time">· 1 minute</span></p>
+<div class="anchor">⚑ Anchor: <b>“We did not only report them. We wrote the fix — two lines.”</b></div>
+<div class="lines">
+<p>These are the two defects.</p>
+<p>The first one you already saw. Letters are accepted in the check digit field.</p>
+<p>The second one. The check digits zero-zero, zero-one, and ninety-nine are accepted. The ISO standard only allows 02 to 98.</p>
+<p>The reason is modular arithmetic. Those three values leave the same remainder as the correct ones, so the checksum cannot tell them apart. You have to check the range separately.</p>
+<p>We did not only report them. <b>We wrote the fix. It is two lines.</b></p>
+<p>We ran the library’s own 405 tests with our fix, and all of them still pass.</p>
+<p>The patch is in our repository, ready to send to the maintainer.</p>
+</div>
+</div>
+
+<div class="slide a">
+<p class="head"><span class="who a">ABDULLABEK</span> Slide 10 — Three things we take away <span class="time">· 45 seconds</span></p>
+<div class="anchor">⚑ Anchor: <b>“Coverage is necessary, but it is not enough.”</b></div>
+<div class="lines">
+<p>Three things we learned.</p>
+<p><b>First.</b> Coverage is necessary, but it is not enough.</p>
+<p><b>Second.</b> The hard part of testing is knowing the correct answer.</p>
+<p><b>Third.</b> We had to test our own tools too. Our mutation engine gave us a wrong score once, and we only noticed because the number looked strange.</p>
+<p>Everything is on GitHub. The tests run automatically on Ubuntu and on Windows after every change.</p>
+<p><b>Thank you. We are happy to take your questions.</b></p>
+</div>
+</div>
+
+<!-- ============================================ PRONUNCIATION -->
+<h2 class="pb">Words that are easy to trip on</h2>
+<p class="small">Turkish-style reading hints. Only the ones that actually appear in your lines.</p>
+<table>
+  <tr><th style="width:24%">Word</th><th style="width:26%">Say it like</th><th>Note</th></tr>
+  <tr><td>suite <span class="small">(test suite)</span></td><td class="say">SWİT</td><td>Not “suit”. The whole set of tests.</td></tr>
+  <tr><td>oracle</td><td class="say">OR-ı-kıl</td><td>Stress on the first part.</td></tr>
+  <tr><td>mutation / mutant</td><td class="say">myu-TEY-şın / MYU-tınt</td><td>Stress on TEY.</td></tr>
+  <tr><td>coverage</td><td class="say">KA-vı-ric</td><td>Not “ko-ve-rayc”.</td></tr>
+  <tr><td>specification</td><td class="say">spe-si-fi-KEY-şın</td><td>Stress on KEY.</td></tr>
+  <tr><td>Hypothesis</td><td class="say">hay-PO-thı-sis</td><td>The testing tool’s name.</td></tr>
+  <tr><td>syntax tree</td><td class="say">SİN-teks tri</td><td></td></tr>
+  <tr><td>checksum</td><td class="say">ÇEK-sam</td><td></td></tr>
+  <tr><td>remainder</td><td class="say">ri-MEYN-dır</td><td>Used in the modular arithmetic sentence.</td></tr>
+  <tr><td>arithmetic</td><td class="say">ı-RİTH-mı-tik</td><td>Noun stress is on RITH.</td></tr>
+  <tr><td>deliberate <span class="small">(adj.)</span></td><td class="say">di-Lİ-bı-rıt</td><td>“on purpose”.</td></tr>
+  <tr><td>maintainer</td><td class="say">meyn-TEY-nır</td><td>The person who runs the library.</td></tr>
+  <tr><td>validator</td><td class="say">VE-li-dey-tır</td><td></td></tr>
+  <tr><td>branch</td><td class="say">brenç</td><td></td></tr>
+</table>
+
+<!-- ============================================ Q&A -->
+<h2 class="pb">Questions the instructor may ask</h2>
+<p class="small">Short answers. Say two or three sentences, then stop.</p>
+<table>
+  <tr><th style="width:38%">Question</th><th>Answer</th></tr>
+  <tr><td>Why did you write your own mutation tool?</td>
+      <td>The usual one, <b>mutmut</b>, does not run natively on Windows, and <b>cosmic-ray</b> needs a session database and a lot of configuration. We also wanted to understand the mechanism, not only the number. Ours is about 330 lines.</td></tr>
+  <tr><td>What exactly is an oracle?</td>
+      <td>It is the source of the correct answer for a test. Ours is a second implementation of the standard, written by us — so we never ask the library under test what the right answer is.</td></tr>
+  <tr><td>How do you know your oracle is correct?</td>
+      <td>It has its own 62 tests, and we checked it against the example numbers published in the standards — not against python-stdnum.</td></tr>
+  <tr><td>Is python-stdnum a bad library?</td>
+      <td>No, the opposite. It is mature, well maintained and already has 100 % coverage. That is exactly the point: even good code has holes, and coverage does not show them.</td></tr>
+  <tr><td>Did you report the bugs?</td>
+      <td>We wrote the issue text and the patch, and both are in the repository. <span class="small">(If you have already opened the issue, say so and give the number.)</span></td></tr>
+  <tr><td>Why does the T.C. Kimlik No miss some swapped digits?</td>
+      <td>The weights alternate 3 and 1. Swapping two neighbours changes the check equation by two times their difference. If the difference is 5, that is 10, which is 0 modulo 10 — so the error cancels out. We proved it, then measured it: about 90 % of swaps are caught.</td></tr>
+  <tr><td>How long does everything take to run?</td>
+      <td>All 249 tests take about one minute. The full mutation run takes about one and a half minutes.</td></tr>
+  <tr><td>What was the hardest part?</td>
+      <td>Writing the oracle without looking at the library, and resisting the temptation to copy the expected values from it.</td></tr>
+  <tr><td>How did you split the work?</td>
+      <td><span class="small">Answer this honestly, in one sentence each. Do not read it from a paper.</span></td></tr>
+</table>
+
+<!-- ============================================ CHEAT CARD -->
+<h2 class="pb">Cheat card — print this one and hold it</h2>
+<div class="cheat">
+<h3>The only numbers you need</h3>
+<table>
+  <tr><td>249</td><td>test cases — 237 pass, 12 fail on purpose</td></tr>
+  <tr><td>7</td><td>testing techniques</td></tr>
+  <tr><td>100 %</td><td>statement and branch coverage of the four library modules</td></tr>
+  <tr><td>148</td><td>mutants generated; the whole suite kills <b>99.3 %</b></td></tr>
+  <tr><td>91.8 %</td><td>killed by the structural tests alone — the surprise</td></tr>
+  <tr><td>2 + 4</td><td>real defects, plus four smaller issues</td></tr>
+  <tr><td>2 lines</td><td>the size of our fix; the library’s own <b>405</b> tests still pass</td></tr>
+  <tr><td>~1 000</td><td>lines of our own Python</td></tr>
+</table>
+
+<h3>Running order</h3>
+<p><b>Kerem:</b> 1 title · 2 why it matters · 3 what we built · 4 the oracle · 5 demo → hand over<br>
+<b>Abdullabek:</b> 6 how we tested · 7 mutation engine · 8 coverage is not enough · 9 the defects · 10 what we learned</p>
+
+<h3>Three sentences, if you forget everything else</h3>
+<p>1. “We tested a library that validates Turkish ID numbers, tax numbers and IBANs.”<br>
+2. “We wrote the rules a second time ourselves, so we could compare.”<br>
+3. “It has 100 % coverage, and we still found two real bugs.”</p>
+
+<h3>Before you walk in</h3>
+<ul>
+  <li>Laptop charged, deck open, terminal already in the project folder with the virtual environment <b>activated</b>.</li>
+  <li>Command typed and waiting: <span class="say">python -m stdnum_vv check TRLY0006100519786457841326</span></li>
+  <li>A PDF copy of the deck on the laptop, in case the internet is down.</li>
+  <li>Rehearse once out loud with a timer. Aim for 9 minutes, not 10.</li>
+</ul>
+</div>
+
+</body>
+</html>

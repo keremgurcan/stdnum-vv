@@ -108,6 +108,7 @@ tools/                     snapshot + test-case catalogue generators
 docs/                      incidents, formal proofs, upstream issue + patch
 reports/                   generated results (coverage, mutation, error detection)
 report/                    final report (HTML source + PDF, pdf.py)
+presentation/              10-minute talk: slide deck link + printable script
 ```
 
 `./upstream` is never modified; mutants are injected at import time by
