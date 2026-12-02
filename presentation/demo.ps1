@@ -79,7 +79,11 @@ for ($i = 0; $i -lt $steps.Count; $i++) {
     foreach ($line in $step.Say) { Write-Host ("     {0}" -f $line) -ForegroundColor DarkGray }
     Write-Rule
     Write-Host ''
-    Write-Host ("  > python {0}" -f ($step.Args -join ' ')) -ForegroundColor Yellow
+    # quote the arguments that contain spaces, so the line can be copied and run
+    $shown = ($step.Args | ForEach-Object {
+        if ($_ -match '\s') { '"' + $_ + '"' } else { $_ }
+    }) -join ' '
+    Write-Host ("  > python {0}" -f $shown) -ForegroundColor Yellow
     Write-Host ''
 
     if (-not $NoPause) {
