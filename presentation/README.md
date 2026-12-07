@@ -2,9 +2,12 @@
 
 | File | What it is |
 |---|---|
-| `SEN4015_presentation_script.pdf` | What to say, line by line, split between the two speakers. Print this. |
+| `SEN4015_sunum_akis_kagidi.pdf` | **Start here on the day.** Step by step: setup, clock marks per slide, the demo, what to do if it breaks. In Turkish. |
+| `SEN4015_presentation_script.pdf` | What to say, line by line, split between the two speakers. |
+| `SEN4015_stdnum-vv_slides.pdf` | The ten slides as an offline file, in case the room has no internet. |
 | `demo.ps1` | The live demo, one step at a time. Press Enter between steps. |
-| `script.html` | Source of the PDF. Rebuild with `python presentation/pdf.py`. |
+| `slides/` | Slide sources. Rebuild the slide PDF with `python presentation/build_slides_pdf.py`. |
+| `runsheet.html`, `script.html` | Sources of the two documents above (`pdf_runsheet.py`, `pdf.py`). |
 
 **Slide deck:** https://claude.ai/artifact/VeRb58XZkuRmP8Xtev18Mc
 Ten slides. The same script is in the speaker notes of every slide, so it is also

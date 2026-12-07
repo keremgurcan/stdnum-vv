@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sunum günü akış kağıdı — stdnum-vv</title>
+<style>
+  @page { size: A4; margin: 13mm 12mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10pt; line-height: 1.42; color: #1b1f24; }
+  h1 { font-size: 17pt; margin: 0 0 2pt; color: #1A365D; }
+  h2 { font-size: 12.5pt; margin: 13pt 0 5pt; padding-bottom: 2pt; border-bottom: 1.5px solid #2B6CB0; color: #1A365D; page-break-after: avoid; }
+  h3 { font-size: 10.5pt; margin: 9pt 0 3pt; color: #1A365D; page-break-after: avoid; }
+  p { margin: 0 0 5pt; }
+  .sub { color: #4A5568; margin-bottom: 9pt; font-size: 9.5pt; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 9.2pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #C7CED6; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #EDF2F7; }
+  td.c { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .k { background: #EBF4FF; }
+  .a { background: #FFFAF0; }
+  .say { color: #276749; }
+  .do  { font-weight: 600; color: #1A365D; }
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #F1F3F5; padding: 0 2px; }
+  .box { background: #F4F6F8; border: 1px solid #E2E8F0; border-radius: 5pt; padding: 7pt 10pt; margin: 5pt 0 9pt; page-break-inside: avoid; }
+  .warn { background: #FFF5F5; border-color: #FEB2B2; }
+  .ok { background: #F0FFF4; border-color: #9AE6B4; }
+  ul, ol { margin: 0 0 6pt 16pt; padding: 0; }
+  li { margin-bottom: 2.5pt; }
+  .small { font-size: 9pt; color: #4A5568; }
+  .pb { page-break-before: always; }
+  .chk { font-family: Consolas, monospace; }
+</style>
+</head>
+<body>
+
+<h1>Sunum günü akış kağıdı</h1>
+<p class="sub">stdnum-vv · SEN4015 · Kerem Gürcan &amp; Abdullabek Atajanov · 10 dakika<br>
+Bu kağıt <b>ne yapacağını</b> söyler. <b>Ne söyleyeceğin</b> ayrı dosyada:
+<span class="mono">SEN4015_presentation_script.pdf</span></p>
+
+<!-- ================================================ HAZIRLIK -->
+<h2>1. Sınıfa girmeden önce (10 dakika sürer)</h2>
+
+<table>
+<tr><th style="width:4%"></th><th style="width:40%">Yap</th><th>Nasıl</th></tr>
+<tr><td class="c chk">[ ]</td><td class="do">Laptopu şarj et, şarj aletini al</td><td>Sunum sırasında pil uyarısı çıkmasın.</td></tr>
+<tr><td class="c chk">[ ]</td><td class="do">Demoyu bir kez prova çalıştır</td>
+    <td><code>cd Desktop\stdnum-vv</code> sonra <code>.\presentation\demo.ps1 -NoPause</code><br>
+    Baştan sona akmalı, hata çıkmamalı. ~30 saniye sürer.</td></tr>
+<tr><td class="c chk">[ ]</td><td class="do">Terminal yazısını büyüt</td>
+    <td>PowerShell penceresinde <b>Ctrl + Shift + artı</b>. Arka sıradan okunacak kadar büyüt.</td></tr>
+<tr><td class="c chk">[ ]</td><td class="do">Slaytları aç</td>
+    <td><b>A planı:</b> deck linki (konuşmacı notları görünür).<br>
+    <b>B planı (internet yoksa):</b> <span class="mono">SEN4015_stdnum-vv_slides.pdf</span> dosyasını aç, tam ekran yap.</td></tr>
+<tr><td class="c chk">[ ]</td><td class="do">Demoyu başlat ve <u>bekletteki</u> halde bırak</td>
+    <td><code>.\presentation\demo.ps1</code> yaz, Enter'a bas.<br>
+    Ekranda <span class="mono">[Enter] to run</span> yazarken <b>DUR</b>. Sunumda sadece Enter'a basacaksın.</td></tr>
+<tr><td class="c chk">[ ]</td><td class="do">İki pencereyi yan yana hazırla</td>
+    <td>1. pencere: slaytlar (projeksiyonda) · 2. pencere: PowerShell<br>
+    Aralarında <b>Alt + Tab</b> ile geçeceksin. Bir kez dene, hangi sırada olduklarını gör.</td></tr>
+<tr><td class="c chk">[ ]</td><td class="do">Konuşma metnini yanına al</td><td>Yazdır, ya da telefonda açık tut.</td></tr>
+</table>
+
+<div class="box warn">
+<p><b>Sakın yapma:</b> sunumdan hemen önce <code>git pull</code>, <code>pip install</code> gibi bir şey çalıştırma.
+Çalışan bir kurulumu son dakikada bozma riski var.</p>
+</div>
+
+<!-- ================================================ AKIŞ -->
+<h2>2. Sunum akışı — saat tutarak</h2>
+<p class="small">Soldaki saat, o slaydın <b>başlaması gereken</b> an. Geç kalıyorsan sonraki slaytta hızlan.
+Mavi satırlar Kerem, sarı satırlar Abdullabek.</p>
+
+<table>
+<tr><th style="width:8%">Saat</th><th style="width:7%">Slayt</th><th style="width:9%">Kim</th>
+    <th style="width:30%">Ne yapıyorsun</th><th>Ana fikir (tek cümle)</th></tr>
+
+<tr class="k"><td class="c">0:00</td><td class="c">1</td><td>Kerem</td>
+  <td>Ayakta dur, dinleyiciye bak</td><td class="say">İsimler + “we found two real bugs”</td></tr>
+<tr class="k"><td class="c">0:25</td><td class="c">2</td><td>Kerem</td>
+  <td>İleri tuşu</td><td class="say">Banka 3 ay sonra fark eder</td></tr>
+<tr class="k"><td class="c">1:15</td><td class="c">3</td><td>Kerem</td>
+  <td>Kartları tek tek göster</td><td class="say">Beş parça, ~1000 satır kendi kodumuz</td></tr>
+<tr class="k"><td class="c">2:20</td><td class="c">4</td><td>Kerem</td>
+  <td>İleri tuşu</td><td class="say">Kuralları ikinci kez biz yazdık</td></tr>
+<tr class="k"><td class="c">3:15</td><td class="c">5</td><td>Kerem</td>
+  <td class="do">Alt+Tab → terminal → Enter<br>(detay aşağıda)</td>
+  <td class="say">python-stdnum VALID diyor, standart demiyor</td></tr>
+<tr class="k"><td class="c">4:35</td><td class="c">5</td><td>Kerem</td>
+  <td class="do">Alt+Tab → slaytlara dön, devri teslim</td><td class="say">“Now Abdullabek will tell you…”</td></tr>
+
+<tr class="a"><td class="c">4:40</td><td class="c">6</td><td>Abdullabek</td>
+  <td>İleri tuşu</td><td class="say">249 test, 7 teknik</td></tr>
+<tr class="a"><td class="c">5:50</td><td class="c">7</td><td>Abdullabek</td>
+  <td>Koddaki kırmızı <code>==</code> işaretini göster</td><td class="say">Kütüphaneyi bilerek bozup testleri sınadık</td></tr>
+<tr class="a"><td class="c">7:00</td><td class="c">8</td><td>Abdullabek</td>
+  <td class="do">Yavaşla. Tablodaki %91.8'i göster</td><td class="say">Coverage satırın çalıştığını söyler, doğru olduğunu değil</td></tr>
+<tr class="a"><td class="c">8:10</td><td class="c">9</td><td>Abdullabek</td>
+  <td>İki kırmızı kartı göster</td><td class="say">İki hata + iki satırlık düzeltme</td></tr>
+<tr class="a"><td class="c">9:05</td><td class="c">10</td><td>Abdullabek</td>
+  <td>Dinleyiciye dön</td><td class="say">Üç ders + “questions?”</td></tr>
+<tr><td class="c">9:45</td><td class="c">—</td><td>İkiniz</td>
+  <td class="do">Soruları birlikte karşılayın</td><td class="say">Soru kimin bölümüyse o cevaplasın</td></tr>
+</table>
+
+<!-- ================================================ DEMO -->
+<h2>3. Demo — 3:15'te başlayan 80 saniye</h2>
+<p class="small">Sunumun en kritik anı burası. Altı adım, ezberle.</p>
+
+<table>
+<tr><th style="width:6%"></th><th style="width:34%">Hareket</th><th>Söyleyeceğin</th></tr>
+<tr><td class="c"><b>1</b></td><td class="do">Alt + Tab → PowerShell</td>
+    <td class="say">“Let me show you what that looks like.”</td></tr>
+<tr><td class="c"><b>2</b></td><td>Ekranda duran komutu göster<br><span class="small">(zaten yazılı, çalıştırılmayı bekliyor)</span></td>
+    <td class="say">“One command. Two numbers.”</td></tr>
+<tr><td class="c"><b>3</b></td><td class="do">ENTER'a bas</td><td class="small">Çıktı 0,3 saniyede gelir. Bekleme olmaz.</td></tr>
+<tr><td class="c"><b>4</b></td><td>Üstteki bloğu göster <span class="mono">[TCKN]</span></td>
+    <td class="say">“A wrong ID number. Both reject it — and ours shows why, step by step.”</td></tr>
+<tr><td class="c"><b>5</b></td><td class="do">Alttaki <span class="mono">VALID</span> kelimesini parmakla göster</td>
+    <td class="say">“Look at the check digits: L and Y. Letters.<br>
+    The standard says they must be digits. <b>python-stdnum says VALID.</b>”</td></tr>
+<tr><td class="c"><b>6</b></td><td class="do">En alttaki <span class="mono">DISAGREEMENT</span> satırını göster, 2 saniye sus</td>
+    <td class="say">“This is a real bug, in a library that many companies use.”</td></tr>
+<tr><td class="c"><b>7</b></td><td class="do">Alt + Tab → slaytlara dön</td>
+    <td class="say">“Now Abdullabek will tell you how we tested.”</td></tr>
+</table>
+
+<div class="box warn">
+<h3 style="margin-top:0">Bir şey ters giderse</h3>
+<p><b>Terminalde hata çıkarsa düzeltmeye çalışma.</b> Sınıfın önünde hata ayıklamak dakikaları yer
+ve kötü görünür. Yapacağın tek şey:</p>
+<ol>
+<li>Alt + Tab ile <b>slayt 5'e</b> dön. Aynı çıktı orada ekran görüntüsü olarak duruyor.</li>
+<li>“Here is the output of that command” de ve slayttan anlat. Kimse farkı anlamaz.</li>
+<li>Soru gelirse: “It runs on GitHub Actions after every change, on Ubuntu and Windows.”</li>
+</ol>
+<p class="small">Projeksiyon bağlanmazsa: slaytlar PDF olarak laptopta duruyor, ekranı çevirip anlatın.</p>
+</div>
+
+<!-- ================================================ SORU-CEVAP -->
+<h2>4. Soru gelirse gösterebileceğin ekstra demolar</h2>
+<p class="small">Sadece istenirse. Her biri <code>.\presentation\demo.ps1 -Only N</code> ile tek başına çalışır.</p>
+
+<table>
+<tr><th style="width:6%">N</th><th style="width:30%">Soru şuysa…</th><th style="width:34%">Bunu çalıştır</th><th>Süre</th></tr>
+<tr><td class="c">2</td><td>“Diğer hatalar da gerçek mi?”</td><td><code>demo.ps1 -Only 2</code></td><td class="c">0,3 sn</td></tr>
+<tr><td class="c">3</td><td>“Testleri çalıştırır mısın?”</td><td><code>demo.ps1 -Only 3</code></td><td class="c">8 sn</td></tr>
+<tr><td class="c">4</td><td>“Mutasyon motoru nasıl çalışıyor?”</td><td><code>demo.ps1 -Only 4</code></td><td class="c">19 sn</td></tr>
+<tr><td class="c">5</td><td>“TCKN neden bazı hataları kaçırıyor?”</td><td><code>demo.ps1 -Only 5</code></td><td class="c">2 sn</td></tr>
+<tr><td class="c">—</td><td>“Kodu görebilir miyim?”</td><td>VS Code'da <span class="mono">stdnum_vv/oracles.py</span> ya da
+    GitHub sayfası</td><td class="c">—</td></tr>
+</table>
+
+<div class="box">
+<p><b>Canlı çalıştırma:</b> tüm test paketi (29 sn) ve tüm mutasyon koşusu (~90 sn).
+Bunları sahnede bekletme, rakamı slayttan söyle.</p>
+</div>
+
+<!-- ================================================ SON -->
+<h2>5. Son hatırlatmalar</h2>
+<ul>
+<li><b>Yavaş konuş.</b> Heyecanla hızlanmak en sık yapılan hata. 10 dakikayı doldurmak zorunda değilsin; 9 dakika ideal.</li>
+<li><b>Ekrana değil dinleyiciye bak.</b> Slayttaki yazıyı okuma, dinleyici zaten okuyor.</li>
+<li><b>İkiniz de konuşmak zorundasınız</b> — ders kuralı. Konuşmayan projeden sıfır alıyor.</li>
+<li><b>Bilmediğin bir soru gelirse:</b> “That is a good question — we did not test that, but we could do it with the oracle.”
+Uydurma. Bilmemek sorun değil, uydurmak sorun.</li>
+<li><b>Sunum bitince</b> terminali kapatma; hoca ek bir şey görmek isteyebilir.</li>
+</ul>
+
+<div class="box ok">
+<h3 style="margin-top:0">Tek cümlede proje</h3>
+<p>“We tested the open-source library that validates Turkish ID numbers, tax numbers and IBANs.
+We wrote the rules a second time ourselves so we could compare.
+It has 100 % test coverage, and we still found two real bugs.”</p>
+</div>
+
+</body>
+</html>

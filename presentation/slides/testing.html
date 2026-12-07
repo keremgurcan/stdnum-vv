@@ -1,0 +1,38 @@
+<section id="testing" data-transition="fade">
+<p class="eyebrow">HOW WE TESTED</p>
+<h2>249 test cases, seven techniques</h2>
+<div class="gap40"></div>
+<table>
+<tr><th width="26%" class="lft">Technique</th><th width="58%" class="lft">What it is good at finding</th><th width="16%" class="num">Cases</th></tr>
+<tr><td>Functional</td><td>Inputs taken straight from the specification</td><td class="num">83</td></tr>
+<tr><td>Structural</td><td>Every branch and condition in the code</td><td class="num">26</td></tr>
+<tr><td>Property-based</td><td>Generated inputs, compared with our oracle</td><td class="num">25</td></tr>
+<tr><td>Pairwise</td><td>The many ways one IBAN can be written</td><td class="num">22</td></tr>
+<tr><td>Regression</td><td>Behaviour that changes after an upgrade</td><td class="num">10</td></tr>
+<tr><td>Error detection</td><td>Whether a checksum catches real typing mistakes</td><td class="num">4</td></tr>
+<tr><td>Our own toolkit</td><td>The package and the mutation engine itself</td><td class="num">62</td></tr>
+<tr class="trtotal"><td>Total</td><td>237 pass, 12 fail on purpose to document the bugs</td><td class="num">249</td></tr>
+</table>
+<div class="gap40"></div>
+<div class="spacer"></div>
+<div class="bar-light">
+<p>The twelve failing tests are deliberate. Each one asserts the <span class="hit">correct</span> behaviour, so the day python-stdnum fixes a bug, that test passes and tells us.</p>
+</div>
+<aside>ABDULLABEK — about 1 minute 15 seconds
+
+Thank you Kerem.
+
+We wrote 249 test cases. We used seven different techniques, because each one finds a different kind of problem.
+
+Functional testing. We take the inputs from the specification.
+
+Structural testing. We make sure every branch in the code runs.
+
+Property-based testing. A tool called Hypothesis makes thousands of random numbers. We give each one to the library and to our oracle, and we compare. This is how we found the second bug.
+
+Pairwise testing. One IBAN can be written in many ways. Spaces, dashes, lower case. Instead of 768 combinations, we test 21.
+
+And regression testing, so we notice it if a new version changes behaviour.
+
+The last twelve tests fail on purpose. Each one documents a bug that is still open.</aside>
+</section>

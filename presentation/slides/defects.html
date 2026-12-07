@@ -1,0 +1,36 @@
+<section id="defects" data-transition="fade">
+<p class="eyebrow">WHAT WE FOUND</p>
+<h2>Two real defects, and a fix</h2>
+<div class="gap40"></div>
+<div class="grid2">
+<div class="card card-red">
+<h3>INC-01 — letters pass as check digits</h3>
+<p class="mono">TRLY0006100519786457841326</p>
+<p>The field is never checked for digits. For this one account number, 19 different letter pairs are accepted.</p>
+</div>
+<div class="card card-red">
+<h3>INC-02 — 00, 01 and 99 pass</h3>
+<p class="mono">TR002092209500438690125807</p>
+<p>They leave the same remainder as 97, 98 and 02. ISO 13616 allows only 02 to 98.</p>
+</div>
+</div>
+<div class="spacer"></div>
+<div class="bar">
+<p>We did not only report them. <span class="hit">We wrote the fix — two lines.</span> The library’s own 405 tests still pass, and the patch applies to the current version.</p>
+</div>
+<aside>ABDULLABEK — about 1 minute
+
+These are the two defects.
+
+The first one you already saw. Letters are accepted in the check digit field.
+
+The second one. The check digits zero-zero, zero-one, and ninety-nine are accepted. The ISO standard only allows 02 to 98.
+
+The reason is modular arithmetic. Those three values leave the same remainder as the correct ones, so the checksum cannot tell them apart. You have to check the range separately.
+
+We did not only report them. We wrote the fix. It is two lines.
+
+We ran the library’s own 405 tests with our fix, and all of them still pass.
+
+The patch is in our repository, ready to send to the maintainer.</aside>
+</section>

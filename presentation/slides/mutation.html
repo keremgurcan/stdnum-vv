@@ -1,0 +1,47 @@
+<section id="mutation" data-transition="fade">
+<p class="eyebrow">ARE OUR TESTS ANY GOOD?</p>
+<h2>We broke the library on purpose</h2>
+<div class="gap24"></div>
+<p class="lead">We read the source as a syntax tree, change one thing, and check whether our tests notice.</p>
+<div class="gap40"></div>
+<div class="code">
+<p><span class="tag">original&nbsp;&nbsp;</span>if calc_check_digit(number) != number[-1]:</p>
+<p><span class="tag">mutant 38</span>&nbsp;if calc_check_digit(number) <span class="now">==</span> number[-1]:</p>
+</div>
+<div class="spacer"></div>
+<div class="statrow">
+<div>
+<p class="stat">148</p>
+<p class="statlab">broken versions generated</p>
+</div>
+<div>
+<p class="stat">6</p>
+<p class="statlab">kinds of change we can make</p>
+</div>
+<div>
+<p class="stat">330</p>
+<p class="statlab">lines, Python’s ast module</p>
+</div>
+</div>
+<aside>ABDULLABEK — about 1 minute 15 seconds
+
+Then we asked a harder question. Are our tests actually any good?
+
+To answer it, we built a mutation testing engine.
+
+The idea is simple. We break the library on purpose. Then we check if our tests notice.
+
+We read the source code as a syntax tree, using Python’s ast module.
+
+Then we change one small thing. Here, we turned “not equal” into “equal”.
+
+We made 148 of these broken versions. We call them mutants.
+
+Then we run the whole test suite against every single one.
+
+If a test fails, that is good news. We killed the mutant.
+
+If every test still passes, then our tests have a hole.
+
+We wrote this ourselves, because the standard tool does not run on Windows.</aside>
+</section>

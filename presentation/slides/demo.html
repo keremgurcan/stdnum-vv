@@ -1,0 +1,34 @@
+<section id="demo" class="dark" data-transition="fade">
+<p class="eyebrow">LIVE DEMO</p>
+<h2>One number, two opinions</h2>
+<div class="gap40"></div>
+<div class="term">
+<p class="cmd">&gt; python -m stdnum_vv check TRLY0006100519786457841326</p>
+<p>TRLY0006100519786457841326&nbsp;&nbsp;[IBAN]</p>
+<p>&nbsp;&nbsp;python-stdnum : <span class="bad">VALID</span></p>
+<p>&nbsp;&nbsp;specification : INVALID — check digits must be two digits</p>
+<p class="dim">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;country = TR, check digits = LY, BBAN = 000610051978…</p>
+<p class="bad">&nbsp;&nbsp;&gt;&gt;&gt; DISAGREEMENT — known incident INC-01</p>
+</div>
+<div class="spacer"></div>
+<div class="bar-light">
+<p>The two characters after <b>TR</b> are the check digits. ISO 13616 says they must be digits. <span class="hit">L and Y are not.</span></p>
+</div>
+<aside>KEREM — about 1 minute 15 seconds
+
+Let me show you what that looks like.
+
+This is an IBAN. At first it looks normal.
+
+But look at the two characters after T R. L and Y. They are letters.
+
+Those two characters are the check digits, and the standard says they must be digits.
+
+Our oracle rejects it, and it tells you which rule failed.
+
+python-stdnum says it is valid.
+
+This is a real bug, in a library that many companies use every day.
+
+Now Abdullabek will tell you how we tested, and how we checked our own tests.</aside>
+</section>

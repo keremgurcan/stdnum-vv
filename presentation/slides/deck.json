@@ -1,0 +1,21 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-03T09:00:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "stdnum-vv presentation (SEN4015)",
+  "cover": "cover",
+  "order": ["cover", "problem", "built", "oracle", "demo", "testing", "mutation", "results", "defects", "end"],
+  "sections": {
+    "s1": { "description": "Why an open-source validator for Turkish ID, tax and bank numbers is worth testing", "start": "cover" },
+    "s2": { "description": "What we built: the stdnum_vv package, and a live look at the bug it finds", "start": "built" },
+    "s3": { "description": "How we tested the library and how we measured our own tests", "start": "testing" },
+    "s4": { "description": "The defects we found, the fix we wrote, and what we learned", "start": "defects" }
+  },
+  "faces": {
+    "space-grotesk": { "family": "Space Grotesk", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap" },
+    "inter": { "family": "Inter", "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" },
+    "jetbrains-mono": { "family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" }
+  },
+  "designSystems": []
+}
