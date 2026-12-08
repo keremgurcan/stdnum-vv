@@ -4,8 +4,11 @@
 |---|---|
 | `SEN4015_sunum_akis_kagidi.pdf` | **Start here on the day.** Step by step: setup, clock marks per slide, the demo, what to do if it breaks. In Turkish. |
 | `SEN4015_presentation_script.pdf` | What to say, line by line, split between the two speakers. |
+| `SEN4015_bolum_kerem.pdf` | Kerem's lines only (slides 1–5), with the demo steps. |
+| `SEN4015_bolum_abdullabek.pdf` | Abdullabek's lines only (slides 6–10). |
 | `SEN4015_stdnum-vv_slides.pdf` | The ten slides as an offline file, in case the room has no internet. |
 | `demo.ps1` | The live demo, one step at a time. Press Enter between steps. |
+| `build_part.py` | Rebuilds the two per-speaker sheets from the slide notes: `python presentation/build_part.py Kerem`. |
 | `slides/` | Slide sources. Rebuild the slide PDF with `python presentation/build_slides_pdf.py`. |
 | `runsheet.html`, `script.html` | Sources of the two documents above (`pdf_runsheet.py`, `pdf.py`). |
 
