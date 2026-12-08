@@ -22,6 +22,10 @@ Abdullabek: slides 6–10 (how we tested, the results, the defects).
 From the project root. The script uses `.venv` itself, so the virtual environment
 does not have to be active:
 
+Double-click **`start-demo.bat`** in the project root (or the *stdnum-vv DEMO*
+shortcut on the Desktop) and the demo opens ready to go, whatever folder you
+are in. From a terminal, `cd` into the project first:
+
 ```powershell
 .\presentation\demo.ps1            # all five steps, Enter between each
 .\presentation\demo.ps1 -Only 3    # one step only
