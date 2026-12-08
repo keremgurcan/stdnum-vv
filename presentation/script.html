@@ -258,6 +258,71 @@ If anything fails, just talk over the screenshot on the slide; it is the same ou
 </table>
 
 <!-- ============================================ CHEAT CARD -->
+<h2 class="pb">Narrating the demo — what to say for each step</h2>
+<p class="small">Step 1 is the one you run during the talk; its lines are the same as slide 5.
+Steps 2 to 5 are only for the question round — run one, then say these lines while the output is on screen.
+Each takes 20 to 40 seconds. Stop when you have made the point; do not read the screen out loud.</p>
+
+<div class="slide k">
+<p class="head"><span class="who k">STEP 1</span> <code>check</code> — the bug in one command <span class="time">· in the talk, slide 5</span></p>
+<div class="lines">
+<p>Same lines as slide 5. Point at the <b>VALID</b>, then at the <b>DISAGREEMENT</b> line, and pause.</p>
+</div>
+</div>
+
+<div class="slide a">
+<p class="head"><span class="who a">STEP 2</span> <code>incidents</code> — all six defects <span class="time">· about 30 seconds</span></p>
+<div class="lines">
+<p>This command reproduces every defect we found.</p>
+<p>It does not read them from a list. It calls the library right now and prints what it actually does.</p>
+<p>“Expected” is what the standard requires. “Actual” is what python-stdnum really returns.</p>
+<p>Six defects, and all six are still open in version 2.2.</p>
+<p>The first two are the serious ones — the IBAN bugs you just saw.</p>
+<p>The other four are smaller. Number three, for example, accepts Arabic-Indic digits as if they were normal numbers.</p>
+</div>
+<p class="note">Soru “diğerleri de gerçek mi?” ise sadece ilk üç cümleyi söyle, yeter.</p>
+</div>
+
+<div class="slide a">
+<p class="head"><span class="who a">STEP 3</span> <code>pytest</code> — the test suite <span class="time">· about 30 seconds</span></p>
+<div class="lines">
+<p>This is the whole suite, without the slow statistical tests.</p>
+<p>Every dot is a test that passed.</p>
+<p>Every <b>x</b> is a test we <i>expect</i> to fail. Those twelve are our open defects.</p>
+<p>We wrote each one to assert the <b>correct</b> behaviour.</p>
+<p>So the day python-stdnum fixes the bug, that test starts passing and the suite tells us.</p>
+<p>233 passed, 12 expected failures, in about six seconds.</p>
+</div>
+<p class="note">Ekrandaki nokta ve x'leri parmakla göster; tek tek okuma.</p>
+</div>
+
+<div class="slide a">
+<p class="head"><span class="who a">STEP 4</span> <code>mutate</code> — our mutation engine <span class="time">· about 30 seconds</span></p>
+<div class="lines">
+<p>This is the engine we wrote ourselves.</p>
+<p>It took the VKN module and made <b>36</b> broken versions of it — one small change in each.</p>
+<p>Then it ran the functional tests against every single one.</p>
+<p>All 36 were caught. That is a score of 100 percent, so our tests have no hole in that module.</p>
+<p>The full run does this for all four modules: 148 mutants, and 99.3 percent.</p>
+</div>
+<p class="note">Hoca “nasıl bozuyorsunuz?” derse: slayt 7'deki <code>!=</code> → <code>==</code> örneğini göster.</p>
+</div>
+
+<div class="slide a">
+<p class="head"><span class="who a">STEP 5</span> <code>analyze</code> — error detection <span class="time">· about 40 seconds</span></p>
+<div class="lines">
+<p>This measures whether the checksums catch real typing mistakes.</p>
+<p>The first column is changing one digit. All three catch 100 percent of those.</p>
+<p>The second column is swapping two neighbouring digits.</p>
+<p>The IBAN catches all of them. But the T.C. Kimlik No misses about one in ten.</p>
+<p>That is not a bug in the library. It is a property of the algorithm itself.</p>
+<p>The weights alternate three and one. If you swap two digits whose difference is five, the error cancels out.</p>
+<p>We proved that on paper first, and this measurement matched the prediction exactly.</p>
+</div>
+<p class="note">En etkileyici cevap bu: önce teoriyi kurduk, sonra ölçtük, tuttu.</p>
+</div>
+
+
 <h2 class="pb">Cheat card — print this one and hold it</h2>
 <div class="cheat">
 <h3>The only numbers you need</h3>
