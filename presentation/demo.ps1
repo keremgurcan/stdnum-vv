@@ -87,7 +87,7 @@ for ($i = 0; $i -lt $steps.Count; $i++) {
     Write-Host ''
 
     if (-not $NoPause) {
-        Read-Host '  [Enter] to run' | Out-Null
+        Read-Host ("  [Enter] to run step {0}" -f $n) | Out-Null
         Write-Host ''
     }
 
@@ -95,7 +95,11 @@ for ($i = 0; $i -lt $steps.Count; $i++) {
     Write-Host ''
 
     $isLast = ($n -eq $steps.Count) -or ($Only -ne 0)
-    if (-not $isLast -and -not $NoPause) { Read-Host '  [Enter] for the next step' | Out-Null }
+    if (-not $isLast -and -not $NoPause) {
+        # Name the step that comes next, so during the talk it is obvious that
+        # step 1 is finished and this prompt is the place to stop.
+        Read-Host ("  [Enter] for step {0} of {1}" -f ($n + 1), $steps.Count) | Out-Null
+    }
 }
 
 Write-Host ''
